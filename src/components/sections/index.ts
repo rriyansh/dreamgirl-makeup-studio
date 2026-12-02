@@ -1,0 +1,12 @@
+export { Hero } from './Hero';
+export { Services } from './Services';
+export { PopularServices } from './PopularServices';
+export { BridalExperiences } from './BridalExperiences';
+export { HairCareStudio } from './HairCareStudio';
+export { SkinBeautyRituals } from './SkinBeautyRituals';
+export { NailArtExtensions } from './NailArtExtensions';
+export { Gallery } from './Gallery';
+export { Studio } from './Studio';
+export { Testimonials } from './Testimonials';
+export { Booking } from './Booking';
+export { Contact } from './Contact';
