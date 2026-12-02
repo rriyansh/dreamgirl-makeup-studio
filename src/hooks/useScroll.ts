@@ -168,7 +168,7 @@ export function useAnchorScroll() {
     });
 
     target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
+    (target as HTMLElement).focus({ preventScroll: true });
     target.removeAttribute('tabindex');
   }, []);
 

@@ -352,7 +352,7 @@ export function createMagneticEffect(
 ) {
   const { strength = 0.3, radius = 100, ease = 'power3.out' } = options;
 
-  const el = typeof element === 'string' ? document.querySelector(element) : element;
+  const el = (typeof element === 'string' ? document.querySelector(element) : element) as HTMLElement | null;
   if (!el) return;
 
   const handleMouseMove = (e: MouseEvent) => {
@@ -446,7 +446,7 @@ export function initSmoothScroll() {
         behavior: 'smooth',
       });
 
-      target.focus({ preventScroll: true });
+      (target as HTMLElement).focus({ preventScroll: true });
     });
   });
 }
@@ -498,7 +498,7 @@ export function refreshScrollTriggers() {
 
 export function matchMedia(
   query: string,
-  callback: (context: ScrollTrigger.MatchMedia) => void
+  callback: (context: ScrollTrigger) => void
 ) {
   return ScrollTrigger.matchMedia({ [query]: callback });
 }
