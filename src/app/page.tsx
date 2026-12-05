@@ -1,45 +1,29 @@
-import {
-  Hero,
-  Services,
-  PopularServices,
-  BridalExperiences,
-  HairCareStudio,
-  SkinBeautyRituals,
-  NailArtExtensions,
-  Gallery,
-  Studio,
-  Testimonials,
-  Booking,
-  Contact,
-} from '@/components/sections';
-import { Header, Footer } from '@/components/layout';
+-
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { ChevronDown, Instagram, Search, Star, Youtube } from 'lucide-react';
+
+const gallery = Array.from({ length: 12 }, (_, index) => ({ src: `https://images.unsplash.com/photo-${['1487412720507-e7ab37603c6f','1522337360788-8b13dee7a37e','1516975080664-ed2fc6a32937','1526045478516-99145907023c','1517841905240-472988babdf9','1488426862026-3ee34a7d66df','1534528741775-53994a69daeb','1544005313-94ddf0286df2','1596462502278-27bfdc403348','1583001931096-0b2985d1e2e5','1560066984-138dadb4c035','1556229010-aa3f7ff1a9f4'][index]}?auto=format&fit=crop&w=900&q=85`, alt: `Dream Girl Studio customer look ${index + 1}` }));
+const hours = [['Monday','10:00 AM – 8:00 PM'],['Tuesday','10:00 AM – 8:00 PM'],['Wednesday','10:00 AM – 8:00 PM'],['Thursday','10:00 AM – 8:00 PM'],['Friday','10:00 AM – 8:00 PM'],['Saturday','10:00 AM – 8:00 PM'],['Sunday','10:00 AM – 8:00 PM']];
 
 export default function HomePage() {
-  return (
-    <>
-      <Header />
-      <main id="main-content" className="min-h-screen">
-        <Hero
-          backgroundImage={{
-            src: '/images/hero/bridal-hero.jpg',
-            alt: 'DreamGirl Makeup Studio - Bridal makeup artistry',
-            width: 1920,
-            height: 1080,
-          }}
-        />
-        <Services />
-        <PopularServices />
-        <BridalExperiences />
-        <HairCareStudio />
-        <SkinBeautyRituals />
-        <NailArtExtensions />
-        <Gallery />
-        <Studio />
-        <Testimonials />
-        <Booking />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+  const [openHours, setOpenHours] = useState(false); const [slide, setSlide] = useState(0); const [form, setForm] = useState({ name:'', phone:'', service:'', date:'', message:'' });
+  const today = useMemo(() => new Date().getDay(), []); const todayHours = hours[today === 0 ? 6 : today - 1];
+  useEffect(() => { const timer = setInterval(() => setSlide((s) => (s + 1) % gallery.length), 3500); return () => clearInterval(timer); }, []);
+  useEffect(() => { const close = () => setOpenHours(false); window.addEventListener('scroll', close, { passive:true }); return () => window.removeEventListener('scroll', close); }, []);
+  const whatsapp = (event: React.FormEvent) => { event.preventDefault(); const text = `Hello Dream Girl Studio, I would like to enquire.\nName: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nDate: ${form.date}\n${form.message}`; window.open(`https://wa.me/918273503801?text=${encodeURIComponent(text)}`, '_blank'); };
+  return <>
+    <header className="site-header"><div className="brand"><strong>Dream Girl</strong><span>Makeup by Studio</span></div><nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#booking">Booking</a><a href="#gallery" aria-label="Search"><Search size={17} /></a></nav></header>
+    <main>
+      <section id="home" className="hero section-wrap"><div className="hero-copy"><p className="eyebrow">Luxury beauty studio</p><h1>Dream Girl Studio and Luxury Salon</h1><h2>Best Celebrity Signature Makeup</h2><p>Dream Girl Studio creates polished, modern beauty experiences for weddings, celebrations and every moment you want to feel unforgettable.</p><div className="rating"><span>Best Rating</span><b>4.3k</b><span className="stars">{[1,2,3,4,5].map((n) => <Star key={n} size={17} fill="currentColor" />)}</span><a href="tel:+918273503801">Call Inquiries</a></div></div><div className="logo-mark" aria-label="Dream Girl Studio logo"><span>DG</span><small>DREAM GIRL<br />STUDIO</small></div></section>
+      <section id="about" className="story section-wrap"><h2>Our Story</h2><div className="story-grid">{gallery.slice(0,3).map((item) => <img key={item.src} src={item.src} alt={item.alt} />)}</div><a className="gold-button" href="#booking">Visit Studio</a></section>
+      <section id="services" className="section-wrap services"><h2>Our Services</h2><div className="service-grid"><article className="service-card makeup">All Types<br />of Makeup</article><article className="service-card hair">Hair<br />&amp; Care</article><article className="service-card skin">Skin &amp; Face</article><article className="service-card nails">Nails<br />&amp; Other<br />Services</article></div><div className="timing"><button onClick={() => setOpenHours((v) => !v)}><span><b>Open Timing</b><small>{todayHours[0]} · {todayHours[1]}</small></span><ChevronDown className={openHours ? 'rotate' : ''} /></button><div className={`hours ${openHours ? 'expanded' : ''}`}>{hours.map(([day,time]) => <div key={day}><span>{day}</span><span>{time}</span></div>)}</div></div></section>
+      <section id="gallery" className="section-wrap trust"><h2>Gallery &amp; Trusted by People</h2><div className="coverflow">{[-1,0,1].map((offset) => { const item = gallery[(slide + offset + gallery.length) % gallery.length]; return <img key={item.src} className={`cover cover-${offset}`} src={item.src} alt={item.alt} />; })}</div><p className="muted">Real looks. Real confidence. Curated with care.</p></section>
+      <section className="offers section-wrap"><div className="section-bar">Offers &amp; Combo Deals</div><div className="offer-grid"><article><img src={gallery[4].src} alt="Bridal makeup combo" /><h3>Signature Bridal Glow</h3><p>Makeup, hair styling and finishing touches for your special day.</p></article><article><img src={gallery[7].src} alt="Beauty service combo" /><h3>Weekend Self-Care</h3><p>Skin ritual, nail care and a polished finish. Enquire for availability.</p></article></div><h2>What Our Customers Are Saying</h2><div className="review"><b>“The team made me feel completely at ease.”</b><span>— Verified studio guest · ★★★★★</span></div></section>
+      <section className="video section-wrap"><div className="video-placeholder"><span>Real video by owners</span><small>Place your file in <code>public/media/real-video.mp4</code></small></div></section>
+      <section id="booking" className="booking section-wrap"><h2>Booking Form</h2><p>Share your details and we will continue the enquiry on WhatsApp.</p><form onSubmit={whatsapp}><input required placeholder="Full name" value={form.name} onChange={(e) => setForm({...form,name:e.target.value})} /><input required type="tel" inputMode="tel" placeholder="Phone number" value={form.phone} onChange={(e) => setForm({...form,phone:e.target.value})} /><select required value={form.service} onChange={(e) => setForm({...form,service:e.target.value})}><option value="">Select a service</option><option>Bridal Makeup</option><option>Hair & Care</option><option>Skin & Face</option><option>Nails & Other Services</option></select><input required type="date" value={form.date} onChange={(e) => setForm({...form,date:e.target.value})} /><textarea placeholder="Your message" value={form.message} onChange={(e) => setForm({...form,message:e.target.value})} /><button className="gold-button" type="submit">Send on WhatsApp</button></form></section>
+    </main>
+    <footer><div><strong>Get in Touch</strong><a href="tel:+918273503801">+91 82735 03801</a><span>Mathura, Uttar Pradesh, India</span><Link href="/terms">Terms &amp; Conditions</Link><Link href="/privacy">Privacy Policy</Link></div><div><strong>Follow Us</strong><span className="social"><a href="#instagram" aria-label="Instagram"><Instagram /></a><a href="#youtube" aria-label="YouTube"><Youtube /></a></span></div></footer>
+  </>;
 }
