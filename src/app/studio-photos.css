@@ -1,0 +1,133 @@
+.studio-showcase .studio-photo-showcase a { border-radius: 12px; }
+
+.studio-featured-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 1.5vw, .8rem);
+  max-width: 800px;
+  margin: .85rem auto 0;
+}
+.studio-featured-card {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  color: #fff;
+  border-radius: 12px;
+  background: #352b39;
+}
+.studio-featured-card.without-photo {
+  color: #372538;
+  background: radial-gradient(ellipse at top, #fff3f6, #e8ccdf);
+  border: 1px solid #e3c4d6;
+}
+.studio-featured-card img, .studio-inspiration-card img { object-fit: cover; }
+.studio-featured-card.with-photo::after {
+  content: "";
+  position: absolute;
+  inset: 20% 0 0;
+  background: linear-gradient(transparent, #160f1b 95%);
+  pointer-events: none;
+}
+.studio-featured-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: .26rem;
+  padding: clamp(.4rem, 2vw, 1rem);
+}
+.studio-featured-copy strong {
+  font: 750 clamp(.69rem, 3vw, .94rem)/1.15 var(--font-plus-jakarta), sans-serif;
+}
+.studio-featured-copy small { font-size: clamp(.62rem, 2.7vw, .81rem); line-height: 1.24; }
+.studio-main .studio-photo-services .timing {
+  padding-inline: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.studio-photo-services .timing :is(.hours div, button) { border-color: #52607a3d; }
+
+.studio-transformation-gallery {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.6rem);
+  align-items: start;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.studio-transformation-feature {
+  width: min(100%, 430px);
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px #1b264323;
+}
+.studio-transformation-image { position: relative; background: #211b22; }
+.studio-transformation-image img { width: 100%; height: auto; }
+.studio-transformation-image :is(.studio-before, .studio-after) {
+  position: absolute;
+  top: .7rem;
+  padding: .26rem .58rem;
+  border-radius: 999px;
+  background: #261b29e8;
+  color: #fff;
+  font: 700 .72rem/1.4 var(--font-plus-jakarta), sans-serif;
+}
+.studio-before { left: .7rem; }
+.studio-after { left: calc(50% + .7rem); }
+.studio-transformation-feature figcaption {
+  padding: .65rem;
+  color: #0f172a;
+  font: 700 .94rem/1.35 var(--font-plus-jakarta), sans-serif;
+}
+.studio-inspiration h3 {
+  margin-bottom: .65rem;
+  text-align: left;
+  font-size: .98rem;
+  font-weight: 800;
+}
+.studio-inspiration-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.studio-inspiration-card {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+.studio-inspiration-card > div { position: relative; aspect-ratio: 4 / 3; background: #ded8e3; }
+.studio-inspiration-card figcaption { display: grid; gap: .13rem; padding: .45rem .57rem .55rem; }
+.studio-inspiration-card strong { color: #0f172a; font-size: .8rem; }
+.studio-inspiration-card a { font-size: .69rem; color: #4b4261; text-decoration: underline; text-underline-offset: .14em; }
+.studio-transformations .gallery-caption { margin-top: 1rem; }
+.studio-transformations .gallery-caption a { display: inline-flex; gap: .25rem; align-items: center; }
+
+@media (min-width: 721px) {
+  .studio-transformation-gallery { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .studio-inspiration-grid { gap: .9rem; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-scale-reveal {
+      animation: studio-image-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .photo-text-reveal {
+      animation: studio-type-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes studio-image-open {
+      from { transform: scale(.94); }
+      to { transform: scale(1); }
+    }
+    @keyframes studio-type-open {
+      from { clip-path: inset(0 0 80% 0); opacity: .55; }
+      to { clip-path: inset(0); opacity: 1; }
+    }
+  }
+}

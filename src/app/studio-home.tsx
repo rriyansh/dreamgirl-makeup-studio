@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { StudioGallery, StudioReviews } from "./studio-motion";
+import { StudioReviews } from "./studio-motion";
+import { featuredServices, galleryPhotos, showcasePhotos, transformationPhoto } from "./studio-photos";
+import Image from "next/image";
+import "./studio-photos.css";
 import Link from "next/link";
 import { rememberServiceOrigin } from "./services/back-link";
 import { studioInstagram, studioLinkedIn, studioMaps, studioPortfolio } from "./studio-links";
@@ -191,29 +194,34 @@ export default function StudioHome({
               <a href={studioMaps}>Google Maps</a>
             </div>
           </div>
-          <h2 className="showcase-title">Explore the Studio</h2>
+          <h2 className="showcase-title photo-text-reveal">Explore the Studio</h2>
           <p className="showcase-subtitle">Bridal beauty and salon care near Mathura’s New Bus Stand.</p>
-          <div className="story-grid showcase-grid">
-            {[
-              { src: gallery[2].src, label: "Bridal Makeup", slug: "makeup" },
-              { src: gallery[1].src, label: "Hair Care", slug: "hair" },
-              { src: gallery[7].src, label: "Skin & Face", slug: "skin" },
-            ].map(({ src, label, slug }) => (
+          <div className="story-grid showcase-grid studio-photo-showcase photo-scale-reveal">
+            {showcasePhotos.map(({ src, label, slug }) => (
               <Link key={slug} href={`/services#${slug}`} onClick={rememberServiceOrigin}>
-                <img loading="lazy" src={src} alt="" />
+                <Image src={src} alt="" fill sizes="(max-width: 700px) 32vw, 280px" />
                 <span>{label}</span>
               </Link>
             ))}
           </div>
           <a className="text-link studio-visit" href={studioMaps}>Get directions <ArrowUpRight size={15} aria-hidden="true" /></a>
         </section>
-        <section id="services" className="section-wrap services">
-          <h2>Our Services</h2>
+        <section id="services" className="section-wrap services studio-photo-services">
+          <h2 className="photo-text-reveal">Our Services</h2>
           <div className="service-grid">
             <Link href="/services#makeup" className="service-card makeup" onClick={rememberServiceOrigin}><span>All Types<br />of Makeup</span></Link>
             <Link href="/services#hair" className="service-card hair" onClick={rememberServiceOrigin}><span>Hair<br />&amp; Care</span></Link>
             <Link href="/services#skin" className="service-card skin" onClick={rememberServiceOrigin}><span>Skin &amp; Face</span></Link>
             <Link href="/services#nails" className="service-card nails" onClick={rememberServiceOrigin}><span>Nails<br />&amp; Other<br />Services</span></Link>
+          </div>
+          <div className="studio-featured-services photo-scale-reveal" aria-label="Featured nail and salon services">
+            {featuredServices.map(({ src, label, detail }) => (
+              <Link key={label} href="/services#nails" onClick={rememberServiceOrigin}
+                className={`studio-featured-card ${src ? "with-photo" : "without-photo"}`}>
+                {src && <Image src={src} alt="" fill sizes="(max-width: 700px) 32vw, 255px" />}
+                <span className="studio-featured-copy"><strong>{label}</strong><small>{detail}</small></span>
+              </Link>
+            ))}
           </div>
           <div className="timing">
             <button
@@ -243,10 +251,31 @@ export default function StudioHome({
             </div>
           </div>
         </section>
-        <section id="gallery" className="section-wrap trust">
-          <h2>Gallery &amp; Trusted by People</h2>
-          <StudioGallery photos={gallery} />
-          <p className="gallery-caption">Inspiration gallery · <a href={studioInstagram}>See the studio’s work on Instagram ↗</a></p>
+        <section id="gallery" className="section-wrap trust studio-transformations" aria-labelledby="studio-gallery-title">
+          <h2 id="studio-gallery-title" className="photo-text-reveal">Gallery &amp; Transformations</h2>
+          <div className="studio-transformation-gallery">
+            <figure className="studio-transformation-feature photo-scale-reveal">
+              <div className="studio-transformation-image">
+                <Image src={transformationPhoto} alt="Side-by-side portraits before and after a glam makeup look"
+                  width={736} height={920} sizes="(max-width: 720px) 88vw, 430px" />
+                <span className="studio-before" aria-hidden="true">Before</span>
+                <span className="studio-after" aria-hidden="true">After</span>
+              </div>
+              <figcaption>Makeup Transformation</figcaption>
+            </figure>
+            <div className="studio-inspiration">
+              <h3 className="photo-text-reveal">Salon Inspiration</h3>
+              <div className="studio-inspiration-grid">
+                {galleryPhotos.map(({ src, label, alt, photographer, source }) => (
+                  <figure className="studio-inspiration-card" key={src}>
+                    <div><Image src={src} alt={alt} fill sizes="(max-width: 720px) 46vw, 310px" /></div>
+                    <figcaption><strong>{label}</strong><a href={source} aria-label={`Photo by ${photographer} on Pexels`}>{photographer} · Pexels</a></figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className="gallery-caption"><a href={studioInstagram}>See the studio’s work on Instagram <ArrowUpRight size={14} aria-hidden="true" /></a></p>
         </section>
         <section id="offers" className="offers section-wrap">
           <h2 className="section-bar">Offers &amp; Combo Deals</h2>
