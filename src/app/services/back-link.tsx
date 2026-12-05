@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import type { MouseEvent } from 'react';
 
@@ -28,7 +29,7 @@ export default function ServicesBackLink() {
         router.back();
       }}
     >
-      <span aria-hidden="true">← </span>Back to Dream Girl Studio
+      <ArrowLeft size={18} aria-hidden="true" />Back to Dream Girl Studio
     </Link>
   );
 }

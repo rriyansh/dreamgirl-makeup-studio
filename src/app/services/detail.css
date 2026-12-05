@@ -1,0 +1,131 @@
+.studio-detail-heading {
+  padding-block: 1rem clamp(2.25rem, 5vw, 4.75rem);
+  max-width: 48rem;
+}
+.studio-detail-heading > a,
+.studio-detail-textlink,
+.studio-detail-content p > a,
+.studio-detail-content > a:not(.studio-button) {
+  color: #71214b;
+  font-weight: 600;
+  text-underline-offset: .18em;
+  text-decoration: underline;
+}
+.studio-detail-heading > a,
+.studio-detail-textlink { display: inline-flex; align-items: center; gap: .45rem; }
+.studio-detail-heading h1 { margin-block: .95rem .7rem; }
+.studio-detail-heading p { max-width: 48ch; }
+.studio-detail-service-list {
+  display: grid;
+  gap: clamp(1.8rem, 6vw, 5rem);
+}
+.studio-detail-service,
+.studio-gallery-feature {
+  display: grid;
+  gap: clamp(1.05rem, 4vw, 3.8rem);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.studio-detail-service { scroll-margin-top: 6rem; }
+.studio-detail-service-copy,
+.studio-detail-content { min-width: 0; }
+.studio-detail-service h2,
+.studio-gallery-feature h2,
+.studio-detail-content h2 { margin: 0 0 .55em; }
+.studio-detail-content {
+  padding-block: clamp(1.65rem, 5vw, 3.4rem);
+  border-bottom: 1px solid #debdcf70;
+}
+.studio-detail-content p { max-width: 67ch; margin-block: 0 1.1rem; }
+.studio-detail > .studio-button { margin-top: 1.2rem; }
+.studio-detail-service ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .4rem 1rem;
+  list-style: disc;
+  margin-top: .95rem;
+  padding-inline-start: 1.25rem;
+}
+.studio-detail-service li::marker { color: #984271; }
+.studio-detail-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: .75rem;
+  isolation: isolate;
+  background: #efdfe7;
+}
+.studio-detail-media img {
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.service-route-media { aspect-ratio: 4 / 3; }
+.service-route-media img { object-position: center 42%; }
+.about-route-media { aspect-ratio: 4 / 3; }
+.studio-visit-details {
+  display: grid;
+  gap: .7rem;
+  font-style: normal;
+  margin-top: 1rem;
+}
+.studio-visit-details > * { display: flex; align-items: baseline; gap: .55rem; }
+.studio-visit-details svg { flex: none; align-self: flex-start; color: #984271; }
+.studio-visit-details a:hover { text-decoration: underline; }
+.studio-prices {
+  display: grid;
+  gap: .2rem;
+  margin-block: .8rem 1.5rem;
+  max-width: 42rem;
+}
+.studio-prices > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .55rem;
+  padding-block: .55rem;
+  border-bottom: 1px solid #debdcf80;
+}
+.studio-prices dd { font-weight: 700; color: #71214b; text-align: right; }
+.gallery-transform-media { max-width: 26rem; width: 100%; }
+.gallery-transform-media img { height: auto; width: 100%; }
+.gallery-transform-media span {
+  position: absolute;
+  top: .72rem;
+  padding: .3rem .65rem;
+  background: #2b1627e6;
+  border-radius: 999px;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.gallery-before { left: .72rem; }
+.gallery-after { left: calc(50% + .72rem); }
+.studio-gallery-route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2.2vw, 1.5rem);
+  margin-block: 1.15rem 1.6rem;
+}
+.studio-gallery-route-grid figure { min-width: 0; }
+.gallery-route-media { aspect-ratio: 4 / 3; }
+.studio-gallery-route-grid figcaption {
+  display: grid;
+  gap: .18rem;
+  margin-top: .42rem;
+  font-size: .83em;
+  line-height: 1.45;
+}
+.studio-gallery-route-grid figcaption a {
+  color: #71214b;
+  font-size: .83em;
+  text-underline-offset: .14em;
+  text-decoration: underline;
+}
+@media (min-width: 768px) {
+  .studio-detail-service,
+  .studio-gallery-feature { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .studio-detail-service-list .studio-detail-service:nth-child(even) .studio-detail-media { order: 2; }
+  .studio-gallery-route-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio-detail-media:hover img { transform: scale(1.05); }
+}

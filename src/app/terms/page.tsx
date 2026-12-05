@@ -1,46 +1,36 @@
-import Link from "next/link";
-export const metadata = {
-  title: "Terms & Conditions",
-  description:
-    "Terms & Conditions for studio appointments and WhatsApp enquiries.",
-};
-export default function Page() {
+import Link from 'next/link';
+import { Phone } from 'lucide-react';
+import { pageMetadata } from '../seo';
+import '../services/detail.css';
+
+export const metadata = pageMetadata(
+  'Terms & Conditions',
+  'Read how to confirm, change or cancel a makeup or salon appointment with Dream Girl Makeup & Studio in Mathura.',
+  '/terms',
+);
+
+export default function TermsPage() {
   return (
-    <main className="studio-legal">
-      <Link href="/">← Dream Girl Studio</Link>
-      <h1>
-        Terms & Conditions
-      </h1>
-      <section>
-        <h2>Appointments</h2>
-        <p>
-          The form opens a WhatsApp enquiry. An appointment is confirmed when
-          the studio agrees to the date, time, service and price with you. Times
-          shown for booking are Indian Standard Time.
-        </p>
+    <main className="studio-inner studio-detail">
+      <header className="studio-detail-heading">
+        <Link href="/">Back to Dream Girl Studio</Link>
+        <h1>Terms &amp; Conditions</h1>
+        <p>What to confirm with the Mathura studio before your appointment.</p>
+      </header>
+      <section className="studio-detail-content" aria-labelledby="terms-appointments">
+        <h2 id="terms-appointments">Appointments</h2>
+        <p>The planning form helps you review your preferences. It does not send a request, hold a slot or make a reservation. Call the studio to agree on the date, time, service and total price. Times on this website use Indian Standard Time.</p>
       </section>
-      <section>
-        <h2>
-          Offers and changes
-        </h2>
-        <p>
-          Ask the studio to confirm package availability, validity, inclusions,
-          prices and any cancellation terms before committing to a booking.
-          Contact the studio directly to change or cancel an appointment.
-        </p>
+      <section className="studio-detail-content" aria-labelledby="terms-quote">
+        <h2 id="terms-quote">Quotes, Deposits &amp; Changes</h2>
+        <p>Confirm package inclusions, travel or add-on fees, and any taxes or deposit requirements with the studio. This site does not accept payments. Ask the studio about the cancellation or rescheduling terms before paying a deposit; contact it directly if your plans change.</p>
       </section>
-      <section>
-        <h2>
-          Website content
-        </h2>
-        <p>
-          Lookbook photographs illustrate styling ideas. Discuss the desired
-          result, timing, product preferences and relevant sensitivities with
-          the artist before the service. Your statutory consumer rights continue
-          to apply.
-        </p>
+      <section className="studio-detail-content" aria-labelledby="terms-photo">
+        <h2 id="terms-photo">Reference Photos &amp; Preferences</h2>
+        <p>Gallery images can illustrate styling ideas but do not guarantee a particular result. Discuss your preferences, timing, allergies and sensitivities with your artist. Nothing on this page is intended to limit your statutory consumer rights.</p>
+        <Link href="/privacy">Read the Privacy Policy</Link>
       </section>
-      <a href="tel:+918273503801">Contact the studio · +91 82735 03801</a>
+      <a className="studio-button" href="tel:+918273503801"><Phone size={18} aria-hidden="true" />Call the studio</a>
     </main>
   );
 }

@@ -1,15 +1,22 @@
 const studioImages = "/images/studio";
 
 export const showcasePhotos = [
-  { src: `${studioImages}/bridal-portrait.webp`, label: "Bridal Makeup", slug: "makeup" },
-  { src: "/images/gallery/image2.jpg", label: "Hair Care", slug: "hair" },
-  { src: "/images/gallery/image8.jpg", label: "Skin & Face", slug: "skin" },
+  { src: `${studioImages}/bridal-portrait.webp`, label: "Bridal Makeup", slug: "makeup", alt: "Indian bridal portrait with gold jewellery and a red veil" },
+  { src: `${studioImages}/service-hair.webp`, label: "Hair Care", slug: "hair", alt: "Long layered waves photographed at a salon styling station" },
+  { src: `${studioImages}/service-facial.webp`, label: "Skin & Face", slug: "skin", alt: "Beautician applying a clay face mask" },
+] as const;
+
+export const bentoServices = [
+  { ...showcasePhotos[0], label: "All Types of Makeup" },
+  { ...showcasePhotos[1], label: "Hair & Care" },
+  { ...showcasePhotos[2], label: "Skin & Face" },
+  { src: `${studioImages}/polish-wall.webp`, label: "Nails & Other Services", slug: "nails", alt: "Rows of colourful nail polishes on an arched shelf" },
 ] as const;
 
 export const featuredServices = [
-  { label: "Gel Extensions", detail: "Classic Manicure", src: null },
-  { label: "Custom Nail Art", detail: "White swirl design", src: `${studioImages}/swirl-nail-art.webp` },
-  { label: "Luxury Studio", detail: "Pedicure & Salon Lounge", src: `${studioImages}/salon-lounge.webp` },
+  { label: "Gel Extensions", detail: "Classic Manicure", src: `${studioImages}/service-gel.webp`, alt: "Glossy nude manicure inspiration" },
+  { label: "Custom Nail Art", detail: "White swirl design", src: `${studioImages}/swirl-nail-art.webp`, alt: "Almond nails with white swirl nail art" },
+  { label: "Luxury Studio", detail: "Pedicure & Salon Lounge", src: `${studioImages}/salon-lounge.webp`, alt: "Salon lounge with arched shelves and manicure stations" },
 ] as const;
 
 export const transformationPhoto = `${studioImages}/makeup-transformation.webp`;

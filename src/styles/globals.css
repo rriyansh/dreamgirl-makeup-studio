@@ -72,7 +72,7 @@
 }
 
 :root { --pink:#f7dfe7; --pink-strong:#c88b9d; --ink:#2c2528; --gold:#b28a57; }
-body { font-family: var(--font-dm-sans), 'DM Sans', sans-serif; color:var(--ink); background:#fff; font-style:normal; }
+body { font-family: var(--font-inter), 'Inter', sans-serif; color:var(--ink); background:#fff; font-style:normal; }
 .site-header { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:1rem clamp(1rem,4vw,4rem); background:linear-gradient(110deg,#fae9ef,#f7d9e2 60%,#fff); border-bottom:1px solid #eed3dc; }
 .brand { display:flex; flex-direction:column; line-height:1.05; letter-spacing:-.03em; } .brand strong{font-size:clamp(1.15rem,2.5vw,1.8rem)} .brand span{font-size:.68rem; color:var(--pink-strong); letter-spacing:.08em; text-transform:uppercase; margin-top:.25rem}
 .site-header nav { display:flex; align-items:center; gap:clamp(.8rem,2.5vw,2rem); font-size:.88rem; } .site-header nav a:hover{color:var(--pink-strong)}

@@ -15,14 +15,14 @@ body.font-sans {
   isolation: isolate;
   background: #d6e2ef;
   color: var(--studio-slate);
-  font: 400 14px/1.55 var(--font-dm-sans), sans-serif;
+  font: 400 14px/1.55 var(--font-inter), sans-serif;
 }
 body.font-sans::before {
   content: "";
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: #d6e2ef url("/media/studio-texture.jpg") center / cover no-repeat;
+  background: #d6e2ef url("/media/studio-texture.webp") center / cover no-repeat;
   pointer-events: none;
 }
 body.font-sans :is(h1, h2, h3, button, nav, label) {
@@ -30,7 +30,7 @@ body.font-sans :is(h1, h2, h3, button, nav, label) {
 }
 body.font-sans :is(h1, h2, h3) { color: var(--studio-ink); }
 body.font-sans :is(p, address, blockquote, input, select, textarea) {
-  font-family: var(--font-dm-sans), sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 body.font-sans :is(input, select, textarea) { font-size: 1rem; }
 body.font-sans :is(input, textarea)::placeholder { color: var(--studio-muted); }
@@ -65,7 +65,7 @@ body.font-sans :is(.studio-main, .services-page, .studio-legal) h1,
 }
 .studio-dock .brand { color: #fff; text-decoration: none; }
 .studio-dock .brand strong {
-  font: 400 1.48rem/1.05 var(--font-sofia), cursive;
+  font: 400 1.48rem/1.05 var(--font-plus-jakarta), cursive;
   letter-spacing: -.02em;
 }
 .studio-dock .brand span {
@@ -140,7 +140,7 @@ body.font-sans :is(.studio-main, .services-page, .studio-legal) h1,
   height: auto;
   filter: drop-shadow(0 7px 8px #13351c26);
 }
-.storefront-mark span { color: var(--studio-green); font: 400 3rem/1 var(--font-sofia), cursive; }
+.storefront-mark span { color: var(--studio-green); font: 400 3rem/1 var(--font-plus-jakarta), cursive; }
 .studio-actions {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
