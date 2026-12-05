@@ -283,3 +283,95 @@ footer nav {
   }
 }
 .services-page{min-height:100svh;padding:clamp(1.5rem,5vw,5rem) clamp(1rem,8vw,9rem);font-family:var(--font-dm-sans);color:var(--ink);background:linear-gradient(180deg,#fff8fa,#fff)}.services-page>a{color:var(--pink-strong)}.services-page h1{font:700 clamp(2.4rem,7vw,5.5rem) var(--font-eb-garamond);margin:4rem 0 1rem}.services-page>p{max-width:680px;color:#71676b;line-height:1.7}.services-page>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:3rem}.services-page section{padding:1.5rem;border:1px solid #ead9df;border-radius:20px;background:#fff}.services-page h2{font:600 1.7rem var(--font-sofia);margin:0 0 1rem;color:#9b6077}.services-page li{padding:.35rem 0;color:#554a4f}.services-page li::marker{color:#b28a57}@media(max-width:700px){.services-page>div{grid-template-columns:1fr}.services-page h1{margin-top:2.5rem}}
+
+/* Full-bleed studio layout. Keep content clear of cutouts without adding an outer frame. */
+html, body { max-inline-size: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+html { background: #f6dfe8; }
+body.font-sans { min-width: 0; background: #fff; }
+:root {
+  --ribbon: linear-gradient(105deg, #faeaf0, #f0d2df 70%, #fae8ef);
+  --edge: clamp(.85rem, 3vw, 3rem);
+  --gold-ink: #795520;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: calc(env(safe-area-inset-top) + .35rem) max(var(--edge), env(safe-area-inset-right)) .55rem max(var(--edge), env(safe-area-inset-left));
+  background: var(--ribbon);
+}
+.site-header::before { display: none; }
+.brand strong, .brand span, .offers .section-bar, .offers .offer-grid h3 {
+  font-family: var(--font-sofia), cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.brand strong { font-size: clamp(1.55rem, 3vw, 2.45rem); }
+.brand span { text-transform: none; letter-spacing: .025em; font-size: clamp(.8rem, 1.5vw, 1.13rem); }
+.dock-menu { flex: none; margin-inline-start: auto; }
+.menu-toggle {
+  display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+  border: 1px solid #b6809650; border-radius: 50%; background: #fff8;
+  color: #442535; cursor: pointer;
+}
+.site-header .dock-panel {
+  position: absolute; display: grid; z-index: 1;
+  inset: 100% max(var(--edge), env(safe-area-inset-right)) auto auto;
+  width: min(270px, calc(100% - 2 * var(--edge)));
+  max-height: min(70svh, 28rem); overflow: auto;
+  gap: 0; padding: .6rem; margin: .25rem 0 0;
+  border: 1px solid #e6cbd6; border-radius: 16px;
+  background: #fffafb; box-shadow: 0 12px 32px #381c2b24;
+  font-size: .93rem;
+}
+.site-header .dock-panel[hidden] { display: none; }
+.dock-panel a, .dock-panel span { padding: .65rem .8rem; border-radius: 8px; }
+.dock-panel a:hover, .dock-panel a:focus-visible { background: #f8e5ed; }
+.dock-panel input { min-width: 0; padding: .65rem .8rem; border: 1px solid #dfc2d0; border-radius: 8px; background: white; }
+.section-wrap, .story {
+  width: 100%; max-width: none;
+  padding-inline: max(var(--edge), env(safe-area-inset-left), calc((100% - 1380px) / 2)) max(var(--edge), env(safe-area-inset-right), calc((100% - 1380px) / 2));
+}
+.hero { min-height: clamp(255px, 46svh, 520px); padding-block: clamp(1rem, 3vh, 2.5rem) 4.75rem; background: linear-gradient(#fff2f7, #fff 91%); }
+.hero h1 { white-space: normal; font-size: clamp(1.2rem, 4.15vw, 3.8rem); line-height: 1.06; }
+.hero h2 { font-size: clamp(.98rem, 2.8vw, 2.1rem); color: #9b4b69; margin: .3em 0 1em; }
+.hero .logo-mark { width: clamp(62px, 17vw, 215px); }
+.services .service-grid { width: min(100%, 800px); gap: clamp(.55rem, 1.5vw, 1rem); grid-template-rows: auto auto; }
+.service-grid .service-card {
+  min-width: 0; padding: clamp(.45rem, 1.9vw, 1.3rem);
+  border: 1px solid #72604d24;
+  box-shadow: inset 0 2px 3px #fff8, inset 0 -7px 16px #3d2b3611, 0 6px 12px #51455715;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.service-grid .service-card:hover, .service-grid .service-card:focus-visible { transform: translateY(-3px); box-shadow: 0 9px 18px #5145572b; }
+.service-grid .makeup { background: radial-gradient(ellipse at 20% 5%, #fdfdff, transparent 75%), linear-gradient(145deg, #eef0f4, #c7ccd6) !important; }
+.service-grid .hair { background: radial-gradient(ellipse at 20% 5%, #fff9ef, transparent 75%), linear-gradient(145deg, #ffe8d5, #efbea1) !important; }
+.service-grid .skin { background: radial-gradient(ellipse at 20% 5%, #f7fff8, transparent 75%), linear-gradient(145deg, #e4f1e4, #c4d7c2) !important; }
+.service-grid .nails { background: radial-gradient(ellipse at 20% 5%, #fbf4ff, transparent 75%), linear-gradient(145deg, #ebdcf4, #ccb6df) !important; }
+.booking form { max-width: 760px; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.booking > h2, .booking > p { text-align: center; }
+.booking input, .booking select { min-width: 0; }
+.studio-footer { background: linear-gradient(120deg, #fff8fa, #f7e3eb); }
+.studio-footer nav, .studio-footer .contact-row {
+  padding-inline: max(var(--edge), env(safe-area-inset-left), calc((100% - 1380px) / 2)) max(var(--edge), env(safe-area-inset-right), calc((100% - 1380px) / 2));
+}
+.studio-footer nav { background: transparent; border: 0; justify-content: flex-start; gap: .65rem 1.5rem; }
+.studio-footer .contact-row {
+  border-top: 1px solid #b98e773d; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  padding-bottom: calc(1.6rem + env(safe-area-inset-bottom));
+}
+.studio-footer .contact-row strong { font-size: clamp(1.1rem, 2.5vw, 1.55rem); color: var(--gold-ink); }
+.services-page h1 { font-family: var(--font-dm-sans), sans-serif; }
+.services-page section:target { border-color: #a9793f; }
+section[id] { scroll-margin-top: calc(5rem + env(safe-area-inset-top)); }
+@media (max-width: 700px) {
+  .studio-footer nav { flex-direction: column; align-items: flex-start; }
+  .studio-footer .contact-row > div:last-child { align-self: start; }
+  .booking form { grid-template-columns: minmax(0, 1fr); }
+  .hero .rating { padding: .6rem var(--edge); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-grid .service-card { transition: none; }
+}
+.services-page > p { margin-top: 1.5rem; }
+.services-page ul { list-style: disc; padding-inline-start: 1.2rem; }

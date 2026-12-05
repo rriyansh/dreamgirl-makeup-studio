@@ -1,29 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, DM_Sans, Plus_Jakarta_Sans, EB_Garamond, Sofia_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../styles/globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
-const ebGaramond = EB_Garamond({ subsets: ['latin'], variable: '--font-eb-garamond', display: 'swap', weight: ['400', '500', '600', '700'] });
-const sofiaSans = Sofia_Sans({ subsets: ['latin'], variable: '--font-sofia', display: 'swap', weight: ['400', '500', '600', '700'] });
+const inter = localFont({ src: './fonts/inter.woff2', variable: '--font-inter', display: 'swap', weight: '300 700', preload: false });
+const dmSans = localFont({ src: './fonts/dm-sans.woff2', variable: '--font-dm-sans', display: 'swap', weight: '300 700' });
+const plusJakarta = localFont({ src: './fonts/plus-jakarta-sans.woff2', variable: '--font-plus-jakarta', display: 'swap', weight: '400 700', preload: false });
+const ebGaramond = localFont({ src: './fonts/eb-garamond.woff2', variable: '--font-eb-garamond', display: 'swap', weight: '400 700' });
+const sofia = localFont({ src: './fonts/sofia.woff2', variable: '--font-sofia', display: 'swap', weight: '400' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dreamgirlmakeupstudio.com'),
@@ -93,10 +76,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFEFD' },
-    { media: '(prefers-color-scheme: dark)', color: '#1A1816' },
-  ],
+  themeColor: '#f6dfe8',
+  viewportFit: 'cover',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -108,18 +89,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${dmSans.variable} ${plusJakarta.variable} ${ebGaramond.variable} ${sofiaSans.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${dmSans.variable} ${plusJakarta.variable} ${ebGaramond.variable} ${sofia.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="dns-prefetch"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="dns-prefetch"
-          href="https://fonts.gstatic.com"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

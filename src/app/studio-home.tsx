@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./studio.css";
 import { StudioGallery, StudioReviews } from "./studio-motion";
 import Link from "next/link";
-import { ChevronDown, Instagram, Search, Star, Youtube } from "lucide-react";
+import { rememberServiceOrigin } from "./services/back-link";
+import { ChevronDown, Instagram, Menu, Star, X, Youtube } from "lucide-react";
 
 const gallery = Array.from({ length: 12 }, (_, i) => ({
   src: `/images/gallery/image${i + 1}.jpg`,
@@ -40,12 +41,37 @@ export default function StudioHome({
   useEffect(
     () =>
       setDay(
-        new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date()),
+        new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "Asia/Kolkata" }).format(new Date()),
       ),
     [],
   );
   const todayHours = [day, hours[0][1]];
-  const [query, setQuery] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const navItems = [
+    ["Home", "#home"], ["About Us", "#about"], ["Our Services", "#services"],
+    ["Gallery", "#gallery"], ["Offers", "#offers"], ["Booking", "#booking"],
+  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggle.current?.focus();
+      }
+    };
+    window.addEventListener("pointerdown", closeOutside);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("pointerdown", closeOutside);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
   const [video, setVideo] = useState(hasVideo);
   const [logo, setLogo] = useState(hasLogo);
   useEffect(() => {
@@ -75,43 +101,36 @@ export default function StudioHome({
   return (
     <>
       <header className="site-header">
-        <div className="brand">
+        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
           <strong>Dream Girl</strong>
-          <span>Makeup by Studio</span>
-        </div>
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#booking">Booking</a>
+          <span>Makeup &amp; Studio</span>
+        </a>
+        <div className="dock-menu" ref={menu}>
           <button
-            aria-label="Search sections"
-            onClick={() => setQuery(query === null ? "" : null)}
+            ref={menuToggle}
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="studio-navigation"
+            onClick={() => { setMenuOpen(!menuOpen); setQuery(""); }}
           >
-            <Search size={17} />
+            {menuOpen ? <X size={22} /> : <Menu size={23} />}
           </button>
-          {query !== null && (
-            <div className="search-panel">
-              <input
-                autoFocus
-                aria-label="Search sections"
-                placeholder="Search sections"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {["About", "Services", "Gallery", "Offers", "Booking"]
-                .filter((x) => x.toLowerCase().includes(query.toLowerCase()))
-                .map((x) => (
-                  <a
-                    key={x}
-                    href={"#" + x.toLowerCase()}
-                    onClick={() => setQuery(null)}
-                  >
-                    {x}
-                  </a>
-                ))}
-            </div>
-          )}
-        </nav>
+          <nav id="studio-navigation" className="dock-panel" aria-label="Main navigation" hidden={!menuOpen}>
+            <input
+              type="search"
+              aria-label="Search sections"
+              placeholder="Find a section"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {navItems.filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())).map(([label, href]) => (
+              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+            ))}
+            {!navItems.some(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())) && <span>No sections found</span>}
+          </nav>
+        </div>
       </header>
       <main>
         <section id="home" className="hero section-wrap">
@@ -168,26 +187,12 @@ export default function StudioHome({
         </section>
         <section id="services" className="section-wrap services">
           <h2>Our Services</h2>
-          <Link href="/services" className="service-grid" aria-label="View all services">
-            <article className="service-card makeup">
-              All Types
-              <br />
-              of Makeup
-            </article>
-            <article className="service-card hair">
-              Hair
-              <br />
-              &amp; Care
-            </article>
-            <article className="service-card skin">Skin &amp; Face</article>
-            <article className="service-card nails">
-              Nails
-              <br />
-              &amp; Other
-              <br />
-              Services
-            </article>
-          </Link>
+          <div className="service-grid">
+            <Link href="/services#makeup" className="service-card makeup" onClick={rememberServiceOrigin}><span>All Types<br />of Makeup</span></Link>
+            <Link href="/services#hair" className="service-card hair" onClick={rememberServiceOrigin}><span>Hair<br />&amp; Care</span></Link>
+            <Link href="/services#skin" className="service-card skin" onClick={rememberServiceOrigin}><span>Skin &amp; Face</span></Link>
+            <Link href="/services#nails" className="service-card nails" onClick={rememberServiceOrigin}><span>Nails<br />&amp; Other<br />Services</span></Link>
+          </div>
           <div className="timing">
             <button
               aria-expanded={openHours}
@@ -325,7 +330,15 @@ export default function StudioHome({
           </form>
         </section>
       </main>
-      <footer>
+      <footer className="studio-footer">
+        <nav aria-label="Footer">
+          <Link href="/services" onClick={rememberServiceOrigin}>Our Services</Link>
+          <a href="#about">Our Story</a>
+          <a href="#services">Services</a>
+          <a href="#booking">Booking</a>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+        </nav>
         <div className="contact-row">
           <div>
             <strong>Get in Touch</strong>
@@ -355,13 +368,6 @@ export default function StudioHome({
             </span>
           </div>
         </div>
-        <nav aria-label="Footer">
-          <a href="#about">Our Story</a>
-          <a href="#services">Services</a>
-          <a href="#booking">Booking</a>
-          <Link href="/terms">Terms &amp; Conditions</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-        </nav>
       </footer>
     </>
   );
