@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Clock3, Instagram, Linkedin, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ArrowUpRight, Clock3, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { studioInstagram, studioLinkedIn, studioMaps } from "./studio-links";
 
 const pages = [
   { name: "Home", href: "/", keywords: "landing" },
+  { name: "Our Studio", href: "/about", keywords: "about story mathura hours brands" },
   { name: "Our Services", href: "/services", keywords: "makeup bridal nail manicure hair spa facial skincare" },
   { name: "Gallery", href: "/gallery", keywords: "photos transformation inspiration" },
-  { name: "About Us", href: "/about", keywords: "studio story mathura hours brands" },
   { name: "Book Appointment", href: "/booking", keywords: "contact call date time booking appointment" },
 ] as const;
 
@@ -57,7 +57,7 @@ export function StudioHeader() {
             <div><strong>Dream Girl</strong><span>Makeup &amp; Studio</span></div>
           </Link>
           <nav className="studio-desktop-nav" aria-label="Primary navigation">
-            {pages.slice(1, 4).map(({ name, href }) => <Link key={href} href={href} onClick={() => setPanel(null)}>{name}</Link>)}
+            {pages.slice(0, 4).map(({ name, href }) => <Link key={href} href={href} onClick={() => setPanel(null)}>{name}</Link>)}
           </nav>
           <div className="dock-menu">
             <button ref={search} className="dock-icon" type="button" aria-label="Search sections"
@@ -90,8 +90,8 @@ export function StudioFooter() {
           <Link href="/" className="studio-footer-wordmark">Dream Girl<span>Makeup &amp; Studio</span></Link>
           <p>Bridal makeup, hairstyling, nail art and skincare in Mathura.</p>
           <div className="social" aria-label="Social profiles">
-            <a className="social-instagram" href={studioInstagram} aria-label="Instagram"><Instagram size={19} /></a>
-            <a className="social-linkedin" href={studioLinkedIn} aria-label="LinkedIn"><Linkedin size={19} /></a>
+            <a className="social-instagram" href={studioInstagram} aria-label="Instagram"><Image src="/brands/instagram.svg" width={19} height={19} unoptimized alt="" /></a>
+            <a className="social-linkedin" href={studioLinkedIn} aria-label="LinkedIn"><Image src="/brands/linkedin.svg" width={19} height={19} unoptimized alt="" /></a>
           </div>
         </div>
         <div>
@@ -103,13 +103,13 @@ export function StudioFooter() {
             <Link href="/booking">Book Appointment</Link>
           </nav>
         </div>
-        <div>
+        <div className="studio-visit-column">
           <h2>Visit the Studio</h2>
-          <address>
+          <address className="studio-footer-contact">
             <p><MapPin size={18} aria-hidden="true" /><span>Near New Bus Stand and Hotel Brijwasi Centrum, Mathura, Uttar Pradesh 281001</span></p>
             <p><Clock3 size={18} aria-hidden="true" /><span>Open daily: 10:00 AM – 8:00 PM (IST)</span></p>
-            <a href="tel:+918273503801"><Phone size={18} aria-hidden="true" /> +91 82735 03801</a>
-            <a href={studioMaps}>Get directions <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a href="tel:+918273503801"><Phone size={18} aria-hidden="true" /><span>+91 82735 03801</span></a>
+            <a href={studioMaps}><ArrowUpRight size={18} aria-hidden="true" /><span>Get directions</span></a>
           </address>
         </div>
         <div>

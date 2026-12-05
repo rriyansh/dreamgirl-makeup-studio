@@ -6,7 +6,7 @@ import reviews from "../../public/reviews.json";
 import { studioMaps, studioPortfolio } from "./studio-links";
 
 export function StudioReviews() {
-  const [paused, setPaused] = useState(false);
+  const [touching, setTouching] = useState(false);
 
   const group = (copy: boolean) => (
     <ul className={`editorial-review-group${copy ? " editorial-review-copy" : ""}`} aria-hidden={copy || undefined}>
@@ -28,13 +28,16 @@ export function StudioReviews() {
   );
 
   return (
-    <div className="editorial-review-list" data-paused={paused}>
+    <div className="editorial-review-list" data-paused={touching}>
       <p className="editorial-review-note">Selected five-star reviews, summarized from public listings.</p>
-      <button className="editorial-review-toggle" type="button" onClick={() => setPaused((value) => !value)}>
-        {paused ? "Play reviews" : "Pause reviews"}
-      </button>
       <div className="editorial-review-window" tabIndex={0} role="region" aria-label="Selected customer reviews"
-        onPointerDown={(event) => { if (event.pointerType === "touch") setPaused(true); }}>
+        onPointerDown={(event) => {
+          if (event.pointerType === "touch") {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            setTouching(true);
+          }
+        }}
+        onLostPointerCapture={() => setTouching(false)}>
         <div className="editorial-review-track">{group(false)}{group(true)}</div>
       </div>
       <div className="editorial-review-links">

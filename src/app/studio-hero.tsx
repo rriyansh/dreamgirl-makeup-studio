@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 
+const slideDuration = 1600;
 const slides = [
-  { caption: "Bridal makeup", position: "50% 38%", width: 800, height: 450 },
-  { caption: "Salon interiors", position: "center", width: 731, height: 411 },
-  { caption: "Nude manicure · Editorial reference", position: "center", width: 1600, height: 900 },
-  { caption: "Botanical skincare · Editorial reference", position: "center", width: 1600, height: 900 },
+  { frame: "editorial-bridal-frame", width: 800, height: 450 },
+  { frame: "editorial-interior-frame", width: 731, height: 411 },
+  { frame: "editorial-nails-frame", width: 1600, height: 900 },
+  { frame: "editorial-skincare-frame", width: 1600, height: 900 },
 ];
 
 export function StudioHero() {
@@ -31,35 +32,34 @@ export function StudioHero() {
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
-  const step = () => setActive((index) => (index + 1) % slides.length);
+
+  useEffect(() => {
+    if (stopped) return;
+    const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), slideDuration);
+    return () => window.clearInterval(timer);
+  }, [stopped]);
 
   return (
     <section className="editorial-hero" id="home" aria-labelledby="studio-hero-title" data-paused={stopped}>
       <div className="editorial-hero-visual" aria-hidden="true">
-        {slides.map(({ position, width, height }, index) => (
-          <picture className={index === active ? "editorial-slide is-current" : "editorial-slide"} key={index}>
-            <source media="(max-width: 767px)" srcSet={`/hero/hero-${index + 1}-portrait.webp`} />
-            {/* Using a native picture keeps the identical local file on mobile and in the no-JS render. */}
+        {slides.map(({ frame, width, height }, index) => (
+          <picture className={`editorial-slide ${frame}${index === active ? " is-current" : ""}`} key={frame}>
+            <source media="(max-width: 767px) and (orientation: portrait)" srcSet={`/hero/hero-${index + 1}-portrait.webp`} width={640} height={820} />
+            {/* A native picture gives mobile and desktop dedicated local crops without a hydration delay. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/hero/hero-${index + 1}.webp`} width={width} height={height} alt="" style={{ objectPosition: position }}
-              loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"} decoding="async" />
+            <img src={`/hero/hero-${index + 1}.webp`} width={width} height={height} alt=""
+              fetchPriority={index === 0 ? "high" : "low"} decoding="async" />
           </picture>
         ))}
       </div>
       <div className="editorial-hero-content">
-        <p className="editorial-kicker">Bridal Makeup &amp; Salon Care <span>·</span> Mathura</p>
-        <h1 id="studio-hero-title">Dream Girl <em>Makeup &amp; Studio</em></h1>
+        <h1 id="studio-hero-title">Dream Girl <span>Makeup &amp; Studio</span></h1>
         <p className="editorial-intro">HD and airbrush bridal makeup, hairstyling, nails and facials near New Bus Stand, Mathura.</p>
         <div className="editorial-hero-actions">
           <Link href="/booking">Book an appointment <ArrowUpRight size={17} aria-hidden="true" /></Link>
           <a href="tel:+918273503801"><Phone size={15} aria-hidden="true" /> <span>+91 82735 03801</span></a>
         </div>
-        <div className="editorial-slide-controls" aria-label="Slideshow controls">
-          <span className="editorial-count" aria-label={`Slide ${active + 1} of ${slides.length}`}>{String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-          <span className="editorial-progress" aria-hidden="true"><span key={active} onAnimationEnd={() => { if (!stopped) step(); }} /></span>
-          <button type="button" onClick={reduced ? step : () => setPaused((value) => !value)}>{reduced ? "Next image" : paused ? "Play slideshow" : "Pause slideshow"}</button>
-          <span className="editorial-slide-caption">{slides[active].caption}</span>
-        </div>
+        {!reduced && <button type="button" className="hero-motion-preference" onClick={() => setPaused((value) => !value)}>{paused ? "Resume hero photos" : "Freeze hero photos"}</button>}
       </div>
     </section>
   );

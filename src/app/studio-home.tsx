@@ -8,10 +8,11 @@ import Image from "next/image";
 import "./studio-photos.css";
 import Link from "next/link";
 import { studioInstagram, studioMaps, studioPortfolio } from "./studio-links";
-import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, MapPin } from "lucide-react";
 
 export default function StudioHome() {
   const [bookingService, setBookingService] = useState("");
+  const [showHours, setShowHours] = useState(false);
   return (
     <main className="studio-main editorial-home">
         <StudioHero />
@@ -37,7 +38,7 @@ export default function StudioHome() {
           <a className="text-link studio-visit" href={studioMaps}>Get directions <ArrowUpRight size={15} aria-hidden="true" /></a>
         </section>
         <section id="services" className="section-wrap services studio-photo-services">
-          <h2 className="photo-text-reveal">Signature Services</h2>
+          <h2 className="signature-services-title">Signature Services</h2>
           <div className="service-grid studio-bento">
             {bentoServices.map(({ slug, label, src, alt }) => (
               <Link key={slug} href={`/services#${slug}`} className={`service-card studio-bento-card ${slug} photo-scale-reveal`}>
@@ -56,12 +57,35 @@ export default function StudioHome() {
             ))}
           </div>
           <div className="editorial-visit">
-            <div><Clock3 size={21} aria-hidden="true" /><div><h3>Open Timing</h3><p>Open daily: 10:00 AM – 8:00 PM (IST)</p></div></div>
-            <div><MapPin size={21} aria-hidden="true" /><div><h3>Visit the Studio</h3><p>Near New Bus Stand, Mathura, Uttar Pradesh</p><a href={studioMaps}>Get directions <ArrowUpRight size={15} aria-hidden="true" /></a></div></div>
+            <div className="editorial-hours">
+              <Clock3 size={19} aria-hidden="true" />
+              <div>
+                <h3>
+                  <button className="editorial-hours-trigger" type="button" onClick={() => setShowHours((value) => !value)}
+                    aria-expanded={showHours} aria-controls="studio-weekly-hours">
+                    Open Timing <ChevronDown size={16} aria-hidden="true" />
+                  </button>
+                </h3>
+                <p>Open daily: 10:00 AM – 8:00 PM (IST)</p>
+                <div className="editorial-weekly-hours" id="studio-weekly-hours" data-open={showHours} aria-hidden={!showHours}>
+                  <div>
+                    <dl>
+                      {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day) => (
+                        <div key={day}><dt>{day}</dt><dd>10:00 AM – 8:00 PM</dd></div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <MapPin size={19} aria-hidden="true" />
+              <div><h3>Visit the Studio</h3><p>Near New Bus Stand, Mathura, Uttar Pradesh</p><a href={studioMaps}>Get directions <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+            </div>
           </div>
         </section>
         <section id="gallery" className="section-wrap trust studio-transformations" aria-labelledby="studio-gallery-title">
-          <h2 id="studio-gallery-title" className="photo-text-reveal">Studio Portfolio</h2>
+          <h2 id="studio-gallery-title">Before vs After</h2>
           <div className="studio-transformation-gallery">
             <figure className="studio-transformation-feature photo-scale-reveal">
               <div className="studio-transformation-image">
@@ -95,7 +119,7 @@ export default function StudioHome() {
             <article>
               <Image src="/images/studio/makeup-kit.webp" width={800} height={1200} sizes="(max-width: 600px) 90vw, 560px" alt="Makeup products laid out beside a gold mirror" />
               <div className="offer-copy">
-                <span className="offer-label">Wedding &amp; occasion</span>
+                <p className="offer-label">Wedding &amp; Occasion</p>
                 <h3>Bridal Makeup &amp; Hair</h3>
                 <p>Choose HD or airbrush makeup and plan the hairstyle, lashes and draping around your outfit and ceremony.</p>
                 <a className="text-link" href="#booking" onClick={() => setBookingService("Bridal Makeup")}>Enquire about this combo</a>
@@ -104,14 +128,14 @@ export default function StudioHome() {
             <article>
               <Image src="/images/studio/polish-wall.webp" width={736} height={1250} sizes="(max-width: 600px) 90vw, 560px" alt="Nail polish colours organized on a salon shelf" />
               <div className="offer-copy">
-                <span className="offer-label">Skin &amp; nails</span>
+                <p className="offer-label">Skin &amp; Nails</p>
                 <h3>Facial &amp; Nail Care</h3>
                 <p>Pair a facial with a classic manicure, or ask if gel extensions can be scheduled in the same visit.</p>
                 <a className="text-link" href="#booking" onClick={() => setBookingService("Skincare & Facial")}>Enquire about this combo</a>
               </div>
             </article>
           </div>
-          <a className="text-link studio-portfolio" href={studioPortfolio}>View bridal work on WedMeGood <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="text-link studio-portfolio" href={studioPortfolio}><span>View bridal work on WedMeGood</span> <ArrowUpRight size={18} aria-hidden="true" /></a>
         </section>
         <section id="reviews" className="section-wrap editorial-reviews" aria-labelledby="studio-review-title">
           <h2 id="studio-review-title">What Our Customers Are Saying</h2>
