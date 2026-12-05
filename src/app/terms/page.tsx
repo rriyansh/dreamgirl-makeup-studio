@@ -42,7 +42,7 @@ export default function TermsPage() {
                 <p className="mt-4">
                   <strong>Confirmation:</strong> Appointments are only confirmed when our front desk
                   contacts you to verify availability and finalise the details. We aim to respond
-                  within 2 hours during business hours (10:00 AM – 8:30 PM daily).
+                  within 2 hours during business hours (10:00 AM – 8:00 PM daily).
                 </p>
                 <p className="mt-4">
                   <strong>Cancellation & Rescheduling:</strong> We request at least 24 hours' notice
@@ -162,9 +162,8 @@ export default function TermsPage() {
                 </p>
                 <address className="not-italic mt-4 text-body-lg text-text-secondary leading-relaxed">
                   DreamGirl Makeup Studio<br />
-                  [Studio Address Line 1]<br />
-                  Mathura, Uttar Pradesh [PIN CODE], India<br />
-                  Phone: +91 XXXXX XXXXX<br />
+                  Mathura, Uttar Pradesh, India<br />
+                  Phone: +91 82735 03801<br />
                   Email: <a href="mailto:hello@dreamgirlmakeupstudio.com" className="text-primary hover:underline">hello@dreamgirlmakeupstudio.com</a>
                 </address>
               </article>

@@ -24,12 +24,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dreamgirlmakeupstudio.com'),
   title: {
     default: 'DreamGirl Makeup Studio — Luxury Bridal Makeup & Beauty Salon in Mathura',
     template: '%s | DreamGirl Makeup Studio',
   },
   description:
-    'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh. HD and airbrush makeup, pre-bridal packages, nail art, and personalised beauty experiences. Open daily 10:00 AM to 8:30 PM.',
+    'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh. HD and airbrush makeup, pre-bridal packages, nail art, and personalised beauty experiences. Open daily 10:00 AM to 8:00 PM.',
   keywords: [
     'bridal makeup',
     'makeup artist',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
       'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh. HD and airbrush makeup, pre-bridal packages, nail art, and personalised beauty experiences.',
     images: [
       {
-        url: '/images/og-default.jpg',
+        url: '/images/gallery/image1.jpg',
         width: 1200,
         height: 630,
         alt: 'DreamGirl Makeup Studio - Luxury Bridal Makeup in Mathura',
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
     title: 'DreamGirl Makeup Studio — Luxury Bridal Makeup in Mathura',
     description:
       'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh.',
-    images: ['/images/og-default.jpg'],
+    images: ['/images/gallery/image1.jpg'],
   },
   verification: {
     google: 'google-site-verification-code',
@@ -127,13 +128,13 @@ export default function RootLayout({
               description:
                 'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh. HD and airbrush makeup, pre-bridal packages, nail art, and personalised beauty experiences.',
               url: 'https://dreamgirlmakeupstudio.com',
-              telephone: '+91-XXXXX-XXXXX',
+              telephone: '+918273503801',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: '[Studio Address Line 1]',
+
                 addressLocality: 'Mathura',
                 addressRegion: 'Uttar Pradesh',
-                postalCode: '[PIN CODE]',
+                postalCode: '',
                 addressCountry: 'IN',
               },
               geo: {
@@ -154,7 +155,7 @@ export default function RootLayout({
                     'Sunday',
                   ],
                   opens: '10:00',
-                  closes: '20:30',
+                  closes: '20:00',
                 },
               ],
               priceRange: '₹₹₹',
@@ -162,7 +163,7 @@ export default function RootLayout({
               paymentAccepted: 'Cash, Credit Card, UPI, Bank Transfer',
               areaServed: 'Mathura, Vrindavan, Goverdhan, Uttar Pradesh',
               image: [
-                'https://dreamgirlmakeupstudio.com/images/og-default.jpg',
+                'https://dreamgirlmakeupstudio.com/images/gallery/image1.jpg',
               ],
               sameAs: [
                 'https://instagram.com/dreamgirlmakeupstudio',

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
                 <ul className="list-disc list-inside mt-4 space-y-2">
                   <li>Full name</li>
                   <li>Phone number and WhatsApp number</li>
-                  <li>Email address</li>
+                  <li>Preferred appointment date and optional enquiry message</li>
                   <li>Service preferences and appointment details</li>
                   <li>Any additional information you choose to share</li>
                 </ul>
@@ -104,9 +104,7 @@ export default function PrivacyPage() {
               <article>
                 <h2 className="text-heading-lg text-text-primary mb-4">7. Cookies & Analytics</h2>
                 <p>
-                  Our website uses essential cookies for functionality and optional analytics
-                  cookies to understand visitor behaviour. You can manage cookie preferences
-                  through your browser settings.
+                  The booking form prepares a WhatsApp message in your browser. Opening WhatsApp shares the draft with that service. The studio receives your enquiry when you send the message. This form uses no analytics cookies.
                 </p>
               </article>
 
@@ -127,9 +125,8 @@ export default function PrivacyPage() {
                 </p>
                 <address className="not-italic mt-4 text-body-lg text-text-secondary leading-relaxed">
                   DreamGirl Makeup Studio<br />
-                  [Studio Address Line 1]<br />
-                  Mathura, Uttar Pradesh [PIN CODE], India<br />
-                  Phone: +91 XXXXX XXXXX<br />
+                  Mathura, Uttar Pradesh, India<br />
+                  Phone: +91 82735 03801<br />
                   Email: <a href="mailto:hello@dreamgirlmakeupstudio.com" className="text-primary hover:underline">hello@dreamgirlmakeupstudio.com</a>
                 </address>
               </article>
