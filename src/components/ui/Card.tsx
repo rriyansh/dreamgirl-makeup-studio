@@ -196,7 +196,7 @@ export function TestimonialCard({
         ))}
       </div>
       <blockquote className="testimonial-text">
-        "{text}"
+        &quot;{text}&quot;
       </blockquote>
       <footer className="testimonial-author">
         {avatar ? (

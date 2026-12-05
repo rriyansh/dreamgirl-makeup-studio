@@ -122,7 +122,7 @@ export function Contact() {
             Contact & Location
           </h2>
           <p className="section-subtitle">
-            Visit our studio in Mathura or reach out to us. We're open daily
+            Visit our studio in Mathura or reach out to us. We&apos;re open daily
             from 10 AM to 8:30 PM for consultations and appointments.
           </p>
         </header>

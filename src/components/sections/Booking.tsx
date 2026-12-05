@@ -329,7 +329,7 @@ export function Booking() {
             <p className="text-body-sm text-text-secondary mb-2"><strong>What happens next:</strong></p>
             <ul className="space-y-1 text-body-sm text-text-secondary" role="list">
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />Our team will call/WhatsApp you within 2 hours</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />We'll confirm availability for your preferred date/time</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />We&apos;ll confirm availability for your preferred date/time</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />Discuss any customisations or questions</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />Finalise and confirm your appointment</li>
             </ul>
