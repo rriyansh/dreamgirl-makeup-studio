@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -240,7 +241,7 @@ export function FeatureCarousel() {
                   }}
                   className="absolute inset-0 rounded-[2rem] md:rounded-[2.8rem] overflow-hidden border-4 md:border-8 border-background bg-background origin-center"
                 >
-                  <img
+                  <Image unoptimized fill sizes="(max-width: 768px) 85vw, 480px"
                     src={feature.image}
                     alt={feature.label}
                     className={cn(

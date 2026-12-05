@@ -1,5 +1,6 @@
 'use client';
 
+import Image from "next/image";
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -241,7 +242,7 @@ export function Testimonials() {
                 </blockquote>
                 <footer className="testimonial-author">
                   {testimonial.avatar ? (
-                    <img
+                    <Image unoptimized
                       src={testimonial.avatar.src}
                       alt={testimonial.avatar.alt}
                       className="testimonial-avatar"

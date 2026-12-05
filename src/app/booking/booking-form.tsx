@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, CalendarCheck, Pencil, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, MessageCircle, Pencil, Phone } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import "./booking-form.css";
 
@@ -25,8 +26,9 @@ type BookingErrors = Partial<Record<BookingField, string>>;
 type BookingFormProps = { initialService?: string; idPrefix?: string };
 
 const phoneHref = "tel:+918273503801";
+const whatsappBase = "https://wa.me/918273503801";
 const istZone = "Asia/Kolkata";
-const slotMinutes = Array.from({ length: 20 }, (_, index) => 600 + index * 30);
+const slotMinutes = Array.from({ length: 19 }, (_, index) => 630 + index * 30);
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: istZone,
   year: "numeric",
@@ -56,9 +58,7 @@ function dateKey(year: number, month: number, day: number) {
 
 function dateRange(now: ReturnType<typeof studioNow>) {
   return {
-    min: now.minutes < slotMinutes[slotMinutes.length - 1]
-      ? now.date
-      : dateKey(now.year, now.month, now.day + 1),
+    min: now.date,
     max: dateKey(now.year, now.month, now.day + 365),
   };
 }
@@ -88,22 +88,36 @@ function normalizePhone(value: string) {
   const input = value.trim();
   if (!/^[+\d ()-]+$/.test(input)) return null;
   const number = input.replace(/[ ()-]/g, "");
-  if (/^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(number)) return `+91${number.slice(-10)}`;
-  const international = number.replace(/^00/, "+");
-  if (international.startsWith("+91")) return null;
-  return /^\+[1-9]\d{7,14}$/.test(international) ? international : null;
+  return /^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(number) ? `+91${number.slice(-10)}` : null;
+}
+
+function whatsappHref(booking: BookingFields) {
+  const message = [
+    "Hello Dream Girl Makeup & Studio, I’d like to request an appointment.",
+    "",
+    `Name: ${booking.name}`,
+    `Mobile: ${booking.phone}`,
+    `Service: ${booking.service}`,
+    `Preferred time: ${dateLabel(booking.date)}, ${slotLabel(booking.time)} IST`,
+    ...(booking.notes ? [`Notes: ${booking.notes}`] : []),
+    "",
+    "Could you confirm availability and the price?",
+  ].join("\n");
+  return `${whatsappBase}?text=${encodeURIComponent(message)}`;
 }
 
 function validate(fields: BookingFields, now: ReturnType<typeof studioNow>): BookingErrors {
   const errors: BookingErrors = {};
   const range = dateRange(now);
   if (fields.name.trim().length < 2) errors.name = "Enter your full name.";
-  if (!normalizePhone(fields.phone)) errors.phone = "Enter a valid Indian mobile or international phone number.";
+  if (!normalizePhone(fields.phone)) errors.phone = "Enter a valid 10-digit Indian mobile number.";
   if (!bookingServices.some((service) => service === fields.service)) errors.service = "Choose a service category.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date) || fields.date < range.min || fields.date > range.max) {
     errors.date = "Choose a future appointment date within the next year.";
   }
-  if (!supportedSlots(fields.date, now).includes(fields.time)) errors.time = "Choose a future time within studio hours.";
+  if (!supportedSlots(fields.date, now).includes(fields.time)) errors.time = fields.date === now.date && supportedSlots(fields.date, now).length === 0
+    ? "No times remain today. Choose a later date."
+    : "Choose a future time between 10:30 AM and 7:30 PM IST.";
   return errors;
 }
 
@@ -122,7 +136,7 @@ export function BookingForm({ initialService = "", idPrefix }: BookingFormProps 
 
   useEffect(() => {
     setNow(studioNow());
-    const timer = window.setInterval(() => setNow(studioNow()), 60_000);
+    const timer = window.setInterval(() => setNow(studioNow()), 15_000);
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
@@ -191,7 +205,7 @@ export function BookingForm({ initialService = "", idPrefix }: BookingFormProps 
     return (
       <div className="appointment-review">
         <h3 tabIndex={-1} ref={summaryRef}><CalendarCheck size={20} aria-hidden="true" /> Appointment details ready</h3>
-        <p>No request has been sent and this time is not reserved. Call the studio to confirm availability and price.</p>
+        <p>Review the details below, then open WhatsApp and tap Send. Your preferred time is not reserved until the studio confirms availability and price.</p>
         <dl>
           <div><dt>Full name</dt><dd>{review.name}</dd></div>
           <div><dt>Phone number</dt><dd>{review.phone}</dd></div>
@@ -200,12 +214,21 @@ export function BookingForm({ initialService = "", idPrefix }: BookingFormProps 
           {review.notes && <div className="appointment-wide"><dt>Notes</dt><dd>{review.notes}</dd></div>}
         </dl>
         <div className="appointment-actions">
-          <a className="studio-button" href={phoneHref}><Phone size={18} aria-hidden="true" /> Call the studio</a>
+          <a className="studio-button" href={whatsappHref(review)} target="_blank" rel="noopener noreferrer" onClick={(event) => {
+            const current = studioNow();
+            if (Object.keys(validate(review, current)).length === 0) return;
+            event.preventDefault();
+            setNow(current);
+            setReview(null);
+            setTouched((previous) => ({ ...previous, date: true, time: true }));
+            window.requestAnimationFrame(() => document.getElementById(fieldId("date"))?.focus());
+          }}><MessageCircle size={18} aria-hidden="true" /> Open WhatsApp</a>
           <button className="studio-button" type="button" onClick={() => {
             setReview(null);
             window.requestAnimationFrame(() => formRef.current?.querySelector<HTMLInputElement>("input")?.focus());
           }}><Pencil size={18} aria-hidden="true" /> Edit details</button>
         </div>
+        <p className="appointment-hint appointment-privacy">Opening WhatsApp shares the draft with WhatsApp. The studio only receives it after you send it. Read our <Link href="/privacy">Privacy Policy</Link> or <a href={phoneHref}><Phone size={14} aria-hidden="true" /> call the studio</a>.</p>
       </div>
     );
   }
@@ -219,7 +242,15 @@ export function BookingForm({ initialService = "", idPrefix }: BookingFormProps 
       </div>
       <div className="appointment-field">
         <label htmlFor={fieldId("phone")}>Phone / WhatsApp number</label>
-        <input {...fieldProps("phone")} type="tel" inputMode="tel" autoComplete="tel" maxLength={24} placeholder="+91 98765 43210" required />
+        <div className="appointment-phone">
+          <span aria-hidden="true">+91</span>
+          <input {...fieldProps("phone", `${prefix}-phone-hint`)} type="tel" inputMode="tel" autoComplete="tel-national" maxLength={24} onBlur={() => {
+            const normalized = normalizePhone(fields.phone);
+            if (normalized) setField("phone", normalized.slice(3));
+            setTouched((previous) => ({ ...previous, phone: true }));
+          }} required />
+        </div>
+        <span className="appointment-hint" id={`${prefix}-phone-hint`}>Enter your 10-digit Indian mobile number.</span>
         {errorMessage("phone")}
       </div>
       <div className="appointment-field appointment-wide">
@@ -237,16 +268,17 @@ export function BookingForm({ initialService = "", idPrefix }: BookingFormProps 
       </div>
       <div className="appointment-field">
         <label htmlFor={fieldId("time")}>Preferred time (IST)</label>
-        <select {...fieldProps("time", `${prefix}-time-hint`)} required disabled={!fields.date}>
-          <option value="">{fields.date ? "Select a time" : "Choose a date first"}</option>
+        <select {...fieldProps("time", `${prefix}-time-hint`)} required disabled={slots.length === 0}>
+          <option value="">{fields.date ? (slots.length ? "Select a time" : "No times left today") : "Choose a date first"}</option>
           {slots.map((slot) => <option key={slot} value={slot}>{slotLabel(slot)}</option>)}
         </select>
-        <span className="appointment-hint" id={`${prefix}-time-hint`}>A preferred time, not a reserved slot.</span>
+        <span className="appointment-hint" id={`${prefix}-time-hint`}>{fields.date && slots.length === 0 ? "Choose a later date." : "10:30 AM to 7:30 PM IST. Availability is confirmed by the studio."}</span>
         {errorMessage("time")}
       </div>
       <div className="appointment-field appointment-wide">
         <label htmlFor={fieldId("notes")}>Notes <span className="appointment-hint">(optional)</span></label>
-        <textarea {...fieldProps("notes")} maxLength={400} rows={3} placeholder="Anything you would like to discuss with the studio?" />
+        <textarea {...fieldProps("notes", `${prefix}-notes-hint`)} maxLength={400} rows={3} />
+        <span className="appointment-hint" id={`${prefix}-notes-hint`}>Add styling or scheduling preferences only. Do not enter sensitive information.</span>
       </div>
       <div className="appointment-actions appointment-wide">
         <button className="studio-button" type="submit" disabled={!now}>Review appointment <ArrowRight size={18} aria-hidden="true" /></button>

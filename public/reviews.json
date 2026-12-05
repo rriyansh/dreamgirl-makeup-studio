@@ -1,15 +1,14 @@
 [
-  {
-    "author": "Google Creater",
-    "text": "I am very happy that I got the classy makeup services and premium facilities from here.",
-    "source": "WedMeGood",
-    "url": "https://www.wedmegood.com/profile/Dream-Girl-Makeup-Studio-3077957",
-    "rating": 5
-  },
-  {
-    "author": "Tannu chaudhary",
-    "text": "The service was excellent and the staff was very professional.",
-    "source": "Justdial",
-    "url": "https://www.justdial.com/Mathura/Dreamgirl-Makeup-Studio-Opposite-Hotel-Brijwasi-Centrum-New-Bus-Stand-Traffic-Light-Mathura-Bhuteshwar-Road/9999PX565-X565-190119125303-C7Q8_BZDET"
-  }
+  {"author":"Shivani C.","tag":"Bridal makeup","text":"Wanted a natural bridal look and was pleased with the makeup and hair across her wedding functions.","source":"Google"},
+  {"author":"Prapti S.","tag":"Bridal makeup","text":"Travelled from Lucknow for her Mathura wedding and received compliments on the makeup.","source":"Google"},
+  {"author":"Dev K.","tag":"Bridal and pre-bridal","text":"Was happy with Shilpi’s bridal makeup and the pre-bridal appointments.","source":"Google"},
+  {"author":"Nandini Y.","tag":"Hair care","text":"Was happy with the change in how her hair looked after the visit.","source":"Google"},
+  {"author":"Gargi S.","tag":"Bridal makeup","text":"Noted that her bridal makeup held up through the vidai.","source":"Google"},
+  {"author":"Pragya G.","tag":"Wedding makeup","text":"Had a positive experience with the consultation and wedding makeup.","source":"Google"},
+  {"author":"Priya G.","tag":"Facial and cleanup","text":"Praised the facial and cleanup she received at the studio.","source":"Google"},
+  {"author":"Kranti S.","tag":"Makeup","text":"Said the finished makeup was better than she had expected.","source":"Google"},
+  {"author":"Payal C.","tag":"Makeup","text":"Liked the makeup on her first visit and found the staff welcoming.","source":"Google"},
+  {"author":"Shivi R.","tag":"Occasion makeup","text":"Recommended the studio’s makeup for a special day.","source":"Google"},
+  {"author":"Piyush R.","tag":"Studio visit","text":"Visited with his wife, liked the experience and felt the price was fair.","source":"Google"},
+  {"author":"Google Creater","tag":"Makeup","text":"Was pleased with the finished makeup and the facilities at the studio.","source":"WedMeGood"}
 ]

@@ -13,13 +13,12 @@ export default function TermsPage() {
   return (
     <main className="studio-inner studio-detail">
       <header className="studio-detail-heading">
-        <Link href="/">Back to Dream Girl Studio</Link>
         <h1>Terms &amp; Conditions</h1>
         <p>What to confirm with the Mathura studio before your appointment.</p>
       </header>
       <section className="studio-detail-content" aria-labelledby="terms-appointments">
         <h2 id="terms-appointments">Appointments</h2>
-        <p>The planning form helps you review your preferences. It does not send a request, hold a slot or make a reservation. Call the studio to agree on the date, time, service and total price. Times on this website use Indian Standard Time.</p>
+        <p>Review your preferred service and time, then choose WhatsApp to open a prefilled appointment enquiry. The studio only receives it if you send it. A requested time is not held or booked until the studio replies to confirm availability, the service and the price. Times on this website are Indian Standard Time.</p>
       </section>
       <section className="studio-detail-content" aria-labelledby="terms-quote">
         <h2 id="terms-quote">Quotes, Deposits &amp; Changes</h2>

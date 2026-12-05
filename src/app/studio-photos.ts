@@ -14,7 +14,7 @@ export const bentoServices = [
 ] as const;
 
 export const featuredServices = [
-  { label: "Gel Extensions", detail: "Classic Manicure", src: `${studioImages}/service-gel.webp`, alt: "Glossy nude manicure inspiration" },
+  { label: "Gel Extensions", detail: "Nude manicure inspiration", src: `${studioImages}/editorial-nude.webp`, alt: "Nude manicure on hands resting against white linen" },
   { label: "Custom Nail Art", detail: "White swirl design", src: `${studioImages}/swirl-nail-art.webp`, alt: "Almond nails with white swirl nail art" },
   { label: "Luxury Studio", detail: "Pedicure & Salon Lounge", src: `${studioImages}/salon-lounge.webp`, alt: "Salon lounge with arched shelves and manicure stations" },
 ] as const;
@@ -23,31 +23,31 @@ export const transformationPhoto = `${studioImages}/makeup-transformation.webp`;
 
 export const galleryPhotos = [
   {
-    src: `${studioImages}/gallery-gel-nails.webp`,
-    label: "Gel Nails",
-    alt: "Nail artist applying gel polish",
-    photographer: "Mariia Belinska",
-    source: "https://www.pexels.com/photo/close-up-of-nail-gel-application-process-30294770/",
+    src: `${studioImages}/editorial-nude.webp`,
+    label: "Nude Manicure",
+    alt: "Soft nude manicure photographed against white linen",
+    photographer: "cottonbro studio",
+    source: "https://www.pexels.com/photo/photo-of-a-woman-s-hands-6941115/",
   },
   {
-    src: `${studioImages}/gallery-bridal-makeup.webp`,
+    src: `${studioImages}/editorial-bridal.webp`,
     label: "Bridal Makeup",
-    alt: "Makeup artist working with a bride",
-    photographer: "Fahad Puthawala",
-    source: "https://www.pexels.com/photo/professional-makeup-artist-applying-bridal-makeup-34025154/",
+    alt: "Close-up of Indian bridal eye makeup and gold jewellery",
+    photographer: "Shantanu Kumar",
+    source: "https://www.pexels.com/photo/face-of-bride-18478116/",
   },
   {
-    src: `${studioImages}/gallery-hair-styling.webp`,
-    label: "Hair Styling",
-    alt: "Hair stylist blow-drying a client's hair",
-    photographer: "Daniil Kondrashin",
-    source: "https://www.pexels.com/photo/a-woman-at-a-hairdresser-14615063/",
+    src: `${studioImages}/editorial-interior.webp`,
+    label: "Salon Interiors",
+    alt: "Salon styling chairs beside a row of round mirrors",
+    photographer: "Max Vakhtbovych",
+    source: "https://www.pexels.com/photo/photo-of-the-interior-of-a-salon-7750108/",
   },
   {
-    src: `${studioImages}/gallery-facial-treatment.webp`,
-    label: "Facial Treatment",
-    alt: "Beautician applying a clay face mask",
-    photographer: "Denys Mikhalevych",
-    source: "https://www.pexels.com/photo/beautician-covering-woman-face-with-white-cosmetic-clay-12115017/",
+    src: `${studioImages}/editorial-botanical.webp`,
+    label: "Botanical Skincare",
+    alt: "Skincare oils and cream arranged with eucalyptus leaves",
+    photographer: "RDNE Stock project",
+    source: "https://www.pexels.com/photo/healthy-nature-fashion-love-6724305/",
   },
 ] as const;

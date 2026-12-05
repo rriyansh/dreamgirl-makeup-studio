@@ -27,6 +27,7 @@ export function useIntersectionObserver(
   options: IntersectionObserverInit = {}
 ) {
   const [isIntersecting, setIsIntersecting] = useState(false);
+  const { threshold = 0.1, rootMargin = "0px 0px -50px 0px", root = null } = options;
 
   useEffect(() => {
     const element = elementRef.current;
@@ -37,16 +38,14 @@ export function useIntersectionObserver(
         setIsIntersecting(entry.isIntersecting);
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
-        ...options,
+        threshold, rootMargin, root,
       }
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [elementRef, options.threshold, options.rootMargin]);
+  }, [elementRef, threshold, rootMargin, root]);
 
   return isIntersecting;
 }

@@ -15,9 +15,8 @@ export default function AboutPage() {
   return (
     <main className="studio-inner studio-detail">
       <header className="studio-detail-heading">
-        <Link href="/">Back to Dream Girl Studio</Link>
         <h1>About Dream Girl Makeup &amp; Studio</h1>
-        <p>A Mathura beauty studio for bridal and occasion makeup, hairstyling, nail artistry and skincare.</p>
+        <p>Bridal and occasion makeup, hairstyling, nail services and skincare near New Bus Stand in Mathura.</p>
       </header>
       <section className="studio-detail-service" aria-labelledby="salon-visit">
         <div className="studio-detail-media about-route-media">
@@ -25,7 +24,7 @@ export default function AboutPage() {
         </div>
         <div className="studio-detail-service-copy">
           <h2 id="salon-visit">Plan Your Visit</h2>
-          <p>Bring a reference photo if you have a look in mind. The studio can discuss your service, timing and a quote before you commit.</p>
+          <p>For bridal makeup, share your function date, venue and ready-by time. Bring an outfit photo or a reference look so the artist can discuss the finish, styling and quote.</p>
           <address className="studio-visit-details">
             <a href={studioMaps}><MapPin size={18} aria-hidden="true" />Near New Bus Stand, near Hotel Brijwasi Centrum, Mathura, Uttar Pradesh 281001</a>
             <span><Clock size={18} aria-hidden="true" />Daily, 10:00 AM–8:00 PM IST</span>

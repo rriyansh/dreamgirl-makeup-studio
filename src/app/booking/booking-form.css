@@ -122,3 +122,21 @@
 .appointment-contact { display: grid; gap: .55rem; margin-block: .8rem 1rem; }
 .appointment-contact li { display: flex; align-items: center; gap: .55rem; }
 .appointment-contact svg { flex: none; }
+
+.appointment-phone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+}
+.appointment-phone > span {
+  padding: .75rem;
+  border: 1px solid #d8cbd2;
+  border-radius: .75rem;
+  background: #faf5f8;
+  font-variant-numeric: tabular-nums;
+}
+.appointment-review > .appointment-privacy { margin: .8rem 0 0; }
+.appointment-privacy a { text-decoration: underline; text-underline-offset: .15em; }
+.appointment-privacy svg { display: inline-block; vertical-align: -.15em; }

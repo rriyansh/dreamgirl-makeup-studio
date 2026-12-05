@@ -19,6 +19,8 @@ export function useGSAP(callback: (ctx: gsap.Context) => void, dependencies: unk
     return () => {
       ctx.current?.revert();
     };
+    // The caller supplies the dependency contract, like GSAP's context hook.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, dependencies);
 
   return ctx;
@@ -44,7 +46,7 @@ export function useScrollTrigger(
     });
 
     return () => st.kill();
-  }, [trigger, options.start, options.end, options.scrub]);
+  }, [trigger, options, animation]);
 
   return triggerRef;
 }

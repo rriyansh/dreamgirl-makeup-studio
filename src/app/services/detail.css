@@ -2,7 +2,6 @@
   padding-block: 1rem clamp(2.25rem, 5vw, 4.75rem);
   max-width: 48rem;
 }
-.studio-detail-heading > a,
 .studio-detail-textlink,
 .studio-detail-content p > a,
 .studio-detail-content > a:not(.studio-button) {
@@ -11,7 +10,6 @@
   text-underline-offset: .18em;
   text-decoration: underline;
 }
-.studio-detail-heading > a,
 .studio-detail-textlink { display: inline-flex; align-items: center; gap: .45rem; }
 .studio-detail-heading h1 { margin-block: .95rem .7rem; }
 .studio-detail-heading p { max-width: 48ch; }
@@ -113,12 +111,6 @@
   margin-top: .42rem;
   font-size: .83em;
   line-height: 1.45;
-}
-.studio-gallery-route-grid figcaption a {
-  color: #71214b;
-  font-size: .83em;
-  text-underline-offset: .14em;
-  text-decoration: underline;
 }
 @media (min-width: 768px) {
   .studio-detail-service,

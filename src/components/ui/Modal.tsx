@@ -1,5 +1,6 @@
 'use client';
 
+import Image from "next/image";
 import { Fragment, ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -177,7 +178,7 @@ export function Lightbox({
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="lightbox-content"
       >
-        <img
+        <Image unoptimized
           src={currentImage.src}
           alt={currentImage.alt}
           className="lightbox-image"

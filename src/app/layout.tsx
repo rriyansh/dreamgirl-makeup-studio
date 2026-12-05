@@ -6,6 +6,7 @@ import "../styles/globals.css";
 import "./studio.css";
 import "./storefront.css";
 import "./enterprise.css";
+import "./editorial.css";
 
 const inter = localFont({
   src: "./fonts/inter.woff2",
@@ -22,6 +23,16 @@ const plusJakarta = localFont({
   preload: true,
 });
 
+const garamond = localFont({
+  src: [
+    { path: "./fonts/eb-garamond.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/eb-garamond-italic.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-eb-garamond",
+  display: "swap",
+  preload: true,
+});
+
 export const metadata: Metadata = {
   ...pageMetadata("Bridal Makeup & Luxury Salon in Mathura | Dream Girl Studio", homeDescription, "/"),
   robots: {
@@ -32,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6dce7",
+  themeColor: "#f3ebe1",
   viewportFit: "cover",
   width: "device-width",
   initialScale: 1,
@@ -40,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${plusJakarta.variable} ${garamond.variable}`}>
       <head>
         <script
           type="application/ld+json"

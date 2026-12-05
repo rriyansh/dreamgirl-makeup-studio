@@ -3,6 +3,7 @@
 // Cover Flow by Louis Studios.
 // 200 more hand-made React components at https://studios.lou15.com/?ref=21st-code
 
+import NextImage from "next/image";
 import * as React from "react";
 
 /** The built-in code-drawn cover artworks. */
@@ -1344,10 +1345,10 @@ export function CoverFlow({
     s.target = loop ? base + d : want;
     s.emitted = want;
     s.kick();
-  });
+  }, [controlled, n, index, loop]);
 
   /* ---------- input ---------- */
-  const pxPer = () => (layout ? layout.S * 0.5 : 200);
+  const pxPer = React.useCallback(() => (layout ? layout.S * 0.5 : 200), [layout]);
   const nearest = (i: number) => {
     const s = st.current;
     let o = i - s.target;
@@ -1446,7 +1447,7 @@ export function CoverFlow({
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [seconds, layout, request]);
+  }, [seconds, layout, request, pxPer]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!n || seconds !== undefined) return;
@@ -1588,12 +1589,12 @@ export function CoverFlow({
                     <div ref={(el) => { shadowRefs.current[i] = el; }} style={{ position: "absolute", inset: 0, borderRadius: S * 0.05, boxShadow: `0 ${(S * 0.012).toFixed(1)}px ${(S * 0.05).toFixed(1)}px rgba(0, 0, 0, 0.32)`, opacity: 0 }} />
                     {showReflection && (
                       <div ref={(el) => { mirrorRefs.current[i] = el; }} aria-hidden style={{ position: "absolute", left: 0, top: S * 1.012, width: S, height: S, transform: "scaleY(-1)", opacity: 0, WebkitMaskImage: "linear-gradient(0deg, rgba(0, 0, 0, 0.42) 0%, transparent 36%)", maskImage: "linear-gradient(0deg, rgba(0, 0, 0, 0.42) 0%, transparent 36%)", borderRadius: CORNER_C * S, overflow: "hidden" }}>
-                        {it.src ? <img src={it.src} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <canvas ref={(el) => { mirrorArtRefs.current[i] = el; }} style={{ width: "100%", height: "100%", display: "block" }} />}
+                        {it.src ? <NextImage unoptimized fill sizes="(max-width: 768px) 80vw, 550px" src={it.src} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <canvas ref={(el) => { mirrorArtRefs.current[i] = el; }} style={{ width: "100%", height: "100%", display: "block" }} />}
                       </div>
                     )}
                     <div ref={(el) => { clipRefs.current[i] = el; }} style={{ position: "absolute", inset: 0, overflow: "hidden", background: stageColor }}>
                       {it.src ? (
-                        <img src={it.src} alt={it.alt ?? it.title} draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                        <NextImage unoptimized fill sizes="(max-width: 768px) 80vw, 550px" src={it.src} alt={it.alt ?? it.title} draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                       ) : (
                         <canvas ref={(el) => { artRefs.current[i] = el; }} role="img" aria-label={it.alt ?? it.title} style={{ width: "100%", height: "100%", display: "block" }} />
                       )}

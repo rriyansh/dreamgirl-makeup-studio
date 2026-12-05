@@ -200,7 +200,7 @@ export function TestimonialCard({
       </blockquote>
       <footer className="testimonial-author">
         {avatar ? (
-          <img
+          <Image unoptimized
             src={avatar.src}
             alt={avatar.alt}
             className="testimonial-avatar"

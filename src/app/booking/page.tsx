@@ -5,7 +5,7 @@ import { BookingForm } from "./booking-form";
 
 export const metadata = pageMetadata(
   "Book a Salon Appointment in Mathura",
-  "Plan bridal makeup, party glam, nail art, hair styling or skincare at Dream Girl Makeup & Studio near New Bus Stand, Mathura. Call to confirm availability.",
+  "Plan bridal makeup, party glam, nail art, hair styling or skincare at Dream Girl Makeup & Studio near New Bus Stand, Mathura. Request a time and confirm availability with the studio on WhatsApp.",
   "/booking",
 );
 
@@ -14,8 +14,8 @@ export default function BookingPage() {
     <main className="studio-inner appointment-page">
       <h1>Book an appointment</h1>
       <p className="appointment-page-intro">
-        Choose a service, date and preferred time. Review your details, then call Dream Girl Makeup &amp; Studio
-        to confirm availability, the quote and any preparation instructions.
+        Choose a service, date and preferred time. Review your details, then send your request on WhatsApp.
+        The studio will confirm availability, the quote and any preparation instructions.
       </p>
       <section className="appointment-page-form" aria-label="Appointment planner">
         <BookingForm idPrefix="studio-appointment" />

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Clock3, Instagram, Linkedin, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { studioInstagram, studioLinkedIn, studioMaps } from "./studio-links";
@@ -52,7 +53,8 @@ export function StudioHeader() {
       <header className="site-header studio-dock">
         <div className="dock-inner" ref={dock}>
           <Link className="brand" href="/" onClick={() => setPanel(null)}>
-            <strong>Dream Girl</strong><span>Makeup &amp; Studio</span>
+            <Image src="/media/hero-emblem-420.webp" width={38} height={35} unoptimized alt="" className="editorial-wordmark-emblem" />
+            <div><strong>Dream Girl</strong><span>Makeup &amp; Studio</span></div>
           </Link>
           <nav className="studio-desktop-nav" aria-label="Primary navigation">
             {pages.slice(1, 4).map(({ name, href }) => <Link key={href} href={href} onClick={() => setPanel(null)}>{name}</Link>)}
@@ -105,7 +107,7 @@ export function StudioFooter() {
           <h2>Visit the Studio</h2>
           <address>
             <p><MapPin size={18} aria-hidden="true" /><span>Near New Bus Stand and Hotel Brijwasi Centrum, Mathura, Uttar Pradesh 281001</span></p>
-            <p><Clock3 size={18} aria-hidden="true" /><span>Daily, 10:00 AM to 8:00 PM (IST)</span></p>
+            <p><Clock3 size={18} aria-hidden="true" /><span>Open daily: 10:00 AM – 8:00 PM (IST)</span></p>
             <a href="tel:+918273503801"><Phone size={18} aria-hidden="true" /> +91 82735 03801</a>
             <a href={studioMaps}>Get directions <ArrowUpRight size={18} aria-hidden="true" /></a>
           </address>

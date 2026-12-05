@@ -151,24 +151,31 @@ export function Gallery() {
     );
   };
 
-  const handleKeyDown = (e: KeyboardEvent) => {
-    if (!lightboxOpen) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navigateLightbox('prev');
-    if (e.key === 'ArrowRight') navigateLightbox('next');
-  };
-
   const handleReactKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!lightboxOpen) return;
+    if (['Escape', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') navigateLightbox('prev');
     if (e.key === 'ArrowRight') navigateLightbox('next');
   };
 
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxOpen]);
+    if (!lightboxOpen) return;
+    const count = filteredImages.length;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      if (event.key === 'Escape') {
+        setLightboxOpen(false);
+        document.body.style.overflow = '';
+      }
+      if (count && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        const delta = event.key === 'ArrowLeft' ? -1 : 1;
+        setLightboxIndex((current) => (current + delta + count) % count);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen, filteredImages.length]);
 
   return (
     <section
