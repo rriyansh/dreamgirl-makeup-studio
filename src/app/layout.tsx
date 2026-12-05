@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, DM_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, DM_Sans, Plus_Jakarta_Sans, EB_Garamond, Sofia_Sans } from 'next/font/google';
 import '../styles/globals.css';
 
 const inter = Inter({
@@ -22,6 +22,8 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: 'swap',
   weight: ['400', '500', '600', '700'],
 });
+const ebGaramond = EB_Garamond({ subsets: ['latin'], variable: '--font-eb-garamond', display: 'swap', weight: ['400', '500', '600', '700'] });
+const sofiaSans = Sofia_Sans({ subsets: ['latin'], variable: '--font-sofia', display: 'swap', weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dreamgirlmakeupstudio.com'),
@@ -106,7 +108,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${dmSans.variable} ${plusJakarta.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${dmSans.variable} ${plusJakarta.variable} ${ebGaramond.variable} ${sofiaSans.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

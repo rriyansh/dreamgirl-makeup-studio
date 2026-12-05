@@ -168,7 +168,7 @@ export default function StudioHome({
         </section>
         <section id="services" className="section-wrap services">
           <h2>Our Services</h2>
-          <div className="service-grid">
+          <Link href="/services" className="service-grid" aria-label="View all services">
             <article className="service-card makeup">
               All Types
               <br />
@@ -187,7 +187,7 @@ export default function StudioHome({
               <br />
               Services
             </article>
-          </div>
+          </Link>
           <div className="timing">
             <button
               aria-expanded={openHours}
@@ -336,7 +336,7 @@ export default function StudioHome({
             <strong>Follow Us</strong>
             <span className="social">
               <a
-                href="https://instagram.com/dreamgirlmakeupstudio"
+                href="#"
                 aria-label="Instagram"
               >
                 <Instagram />
@@ -347,7 +347,7 @@ export default function StudioHome({
                   </svg>
                 </a>
               <a
-                href="https://youtube.com/@dreamgirlmakeupstudio"
+                href="#"
                 aria-label="YouTube"
               >
                 <Youtube />
