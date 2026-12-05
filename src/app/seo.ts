@@ -25,7 +25,8 @@ export function absoluteUrl(path: `/${string}`) {
 }
 
 export const studioRoutes = ["/", "/services", "/gallery", "/about", "/booking", "/terms", "/privacy"] as const;
-const socialImage = absoluteUrl("/og-preview.png");
+const socialImage = absoluteUrl("/og-preview.png?v=blush");
+const socialImageAlt = "Dream Girl Makeup and Studio";
 
 export function pageMetadata(title: string, description: string, path: `/${string}`): Metadata {
   const url = absoluteUrl(path);
@@ -41,9 +42,9 @@ export function pageMetadata(title: string, description: string, path: `/${strin
       title,
       description,
       url,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "Dream Girl Makeup And Studio" }],
+      images: [{ url: socialImage, width: 1200, height: 630, type: "image/png", alt: socialImageAlt }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [socialImage] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: socialImage, alt: socialImageAlt }] },
   };
 }
 
