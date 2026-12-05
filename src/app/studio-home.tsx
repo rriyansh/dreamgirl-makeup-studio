@@ -4,7 +4,8 @@ import "./studio.css";
 import { StudioGallery, StudioReviews } from "./studio-motion";
 import Link from "next/link";
 import { rememberServiceOrigin } from "./services/back-link";
-import { ChevronDown, Instagram, Menu, Star, X, Youtube } from "lucide-react";
+import { studioInstagram, studioLinkedIn, studioMaps, studioPortfolio } from "./studio-links";
+import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, Star, X } from "lucide-react";
 
 const gallery = Array.from({ length: 12 }, (_, i) => ({
   src: `/images/gallery/image${i + 1}.jpg`,
@@ -138,19 +139,12 @@ export default function StudioHome({
             <h1>Dream Girl Studio and Luxury Salon</h1>
             <h2>Best Celebrity Signature Makeup</h2>
             <p>
-              Dream Girl Studio creates polished, modern beauty experiences for
-              weddings, celebrations and every moment you want to feel
-              unforgettable.
+              Bridal and occasion makeup, hair styling, nails and skincare near
+              Mathura’s New Bus Stand.
             </p>
           </div>
           <div className="rating">
-            <span>Best Rating</span>
-            <b>4.3k</b>
-            <span className="stars">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <Star key={n} size={17} fill="currentColor" />
-              ))}
-            </span>
+            <a href={studioMaps} className="rating-maps"><Star size={15} aria-hidden="true" /> Customer reviews on Google</a>
             <a href="tel:+918273503801">Call Inquiries · +91 82735 03801</a>
           </div>
           <div className="logo-mark" aria-label="Dream Girl Studio logo">
@@ -177,13 +171,15 @@ export default function StudioHome({
         <section id="about" className="story section-wrap">
           <h2>Our Story</h2>
           <div className="story-grid">
-            {gallery.slice(0, 3).map((item) => (
+            {[
+              { src: gallery[2].src, alt: "Makeup brushes on a vanity" },
+              { src: gallery[3].src, alt: "An assortment of makeup brushes" },
+              { src: gallery[7].src, alt: "Makeup tools and beauty products" },
+            ].map((item) => (
               <img key={item.src} src={item.src} alt={item.alt} />
             ))}
           </div>
-          <a className="gold-button" href="#booking">
-            Visit
-          </a>
+          <a className="gold-button" href={studioMaps}>Visit the studio <ArrowUpRight size={16} aria-hidden="true" /></a>
         </section>
         <section id="services" className="section-wrap services">
           <h2>Our Services</h2>
@@ -224,51 +220,46 @@ export default function StudioHome({
         <section id="gallery" className="section-wrap trust">
           <h2>Gallery &amp; Trusted by People</h2>
           <StudioGallery photos={gallery} />
+          <p className="gallery-caption">Inspiration gallery · <a href={studioInstagram}>See the studio’s work on Instagram ↗</a></p>
         </section>
         <section id="offers" className="offers section-wrap">
-          <div className="section-bar">Offers &amp; Combo Deals</div>
+          <h2 className="section-bar">Offers &amp; Combo Deals</h2>
+          <p className="offer-intro">Ask the studio about current packages, prices and availability.</p>
           <div className="offer-grid">
             <article>
-              <img src={gallery[4].src} alt="Bridal makeup combo" />
-              <h3>Signature Bridal Glow</h3>
-              <p>
-                Makeup and hair styling for your ceremony. Ask about
-                availability for your wedding date.
-              </p>
+              <img loading="lazy" src={gallery[2].src} alt="Makeup brushes ready for a bridal appointment" />
+              <div className="offer-copy">
+                <span className="offer-label">Wedding &amp; occasion</span>
+                <h3>Signature Bridal Glow</h3>
+                <p>Bridal makeup and hairstyling for your ceremony.</p>
+                <a className="text-link" href="#booking" onClick={() => setForm({ ...form, service: "Bridal Makeup" })}>Enquire about this combo</a>
+              </div>
             </article>
             <article>
-              <img src={gallery[7].src} alt="Beauty service combo" />
-              <h3>Weekend Self-Care</h3>
-              <p>
-                A skin ritual and nail care in one visit. Weekend appointments
-                subject to confirmation.
-              </p>
+              <img loading="lazy" src={gallery[7].src} alt="Beauty tools arranged together" />
+              <div className="offer-copy">
+                <span className="offer-label">Skin &amp; nails</span>
+                <h3>Weekend Self-Care</h3>
+                <p>Ask about pairing a facial and nail care in one visit.</p>
+                <a className="text-link" href="#booking" onClick={() => setForm({ ...form, service: "Skin & Face" })}>Enquire about this combo</a>
+              </div>
             </article>
           </div>
-          <h2>What Our Customers Are Saying</h2>
+          <a className="text-link studio-portfolio" href={studioPortfolio}>See real bridal looks in the studio’s portfolio ↗</a>
+          <h2 className="reviews-heading">What Our Customers Are Saying</h2>
           <StudioReviews />
         </section>
-        <section className="video section-wrap">
-          <div className="video-placeholder">
-            {video ? (
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                src="/media/real-video.mp4"
-                onError={() => setVideo(false)}
-              />
-            ) : (
-              hasImage && (
-                <img
-                  src="/media/real-image.jpg"
-                  alt=""
-                  onError={(e) => (e.currentTarget.hidden = true)}
-                />
-              )
-            )}
-          </div>
-        </section>
+        {(hasVideo || hasImage) && (
+          <section className="video section-wrap">
+            <div className="video-placeholder">
+              {video ? (
+                <video controls playsInline preload="metadata" src="/media/real-video.mp4" onError={() => setVideo(false)} />
+              ) : hasImage && (
+                <img src="/media/real-image.jpg" alt="Dream Girl Studio" onError={(event) => (event.currentTarget.hidden = true)} />
+              )}
+            </div>
+          </section>
+        )}
         <section id="booking" className="booking section-wrap">
           <h2>Booking Form</h2>
           <p>
@@ -348,22 +339,17 @@ export default function StudioHome({
           <div>
             <strong>Follow Us</strong>
             <span className="social">
-              <a
-                href="#"
-                aria-label="Instagram"
-              >
-                <Instagram />
-              </a>
-                <a aria-label="X" href="#">
-                  <svg viewBox="0 0 24 24" width="24" fill="currentColor">
-                    <path d="M18.9 2h3.68l-8.04 9.19L24 22h-7.4l-5.8-7.6L4.15 22H.47l8.6-9.83L0 2h7.6l5.24 6.94L18.9 2Zm-1.29 18.1h2.04L6.49 3.8H4.3z" />
-                  </svg>
-                </a>
-              <a
-                href="#"
-                aria-label="YouTube"
-              >
-                <Youtube />
+              <a className="social-instagram" href={studioInstagram} aria-label="Instagram"><Instagram size={19} /></a>
+              <a className="social-linkedin" href={studioLinkedIn} aria-label="LinkedIn"><Linkedin size={19} /></a>
+              <a className="social-maps" href={studioMaps} aria-label="Google Maps">
+                <svg width="18" height="22" viewBox="0 0 24 30" aria-hidden="true">
+                  <path fill="#34a853" d="M12 29c-.9 0-1.4-.9-1.7-1.6C8.7 23.3 6 21 3.8 17.8l5.3-6.1 5.3 4.4 4.1 2.3c-2 2.6-3.8 5-4.8 9-.3.8-.8 1.6-1.7 1.6z"/>
+                  <path fill="#4285f4" d="M21.4 8c1.1 4 .2 7.2-2.9 10.4l-4.1-2.3c1.1-1.3 2-2.8 2-4.8 0-1.1-.4-2-1.1-2.8l3-3.4z"/>
+                  <path fill="#fbbc04" d="M3.8 17.8C2 15.2 1 11.1 2.5 7.7l5.4 3.8c.1 1.5.7 2.7 1.8 3.5z"/>
+                  <path fill="#ea4335" d="M2.5 7.7C4.4 3.3 7.5 1 12 1c2.3 0 4.4.7 6.2 2.1l-5.3 6.3-5 .8z"/>
+                  <path fill="#1a73e8" d="M18.2 3.1A9.6 9.6 0 0 1 21.4 8l-5.2 4.9c.3-1.9-.6-3.7-2.1-4.6z"/>
+                  <circle cx="12" cy="11.5" r="4.1" fill="#fff"/>
+                </svg>
               </a>
             </span>
           </div>

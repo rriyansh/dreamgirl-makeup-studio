@@ -54,21 +54,13 @@ export const metadata: Metadata = {
     title: 'DreamGirl Makeup Studio — Luxury Bridal Makeup & Beauty Salon in Mathura',
     description:
       'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh. HD and airbrush makeup, pre-bridal packages, nail art, and personalised beauty experiences.',
-    images: [
-      {
-        url: '/images/gallery/image1.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'DreamGirl Makeup Studio - Luxury Bridal Makeup in Mathura',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'DreamGirl Makeup Studio — Luxury Bridal Makeup in Mathura',
     description:
       'Premium bridal makeup, hair styling, and skincare studio in Mathura, Uttar Pradesh.',
-    images: ['/images/gallery/image1.jpg'],
+    images: ['/opengraph-image'],
   },
   verification: {
     google: 'google-site-verification-code',

@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import reviews from "../../public/reviews.json";
+import { studioMaps } from "./studio-links";
 
 export function StudioGallery({
   photos,
@@ -75,46 +77,19 @@ export function StudioGallery({
   );
 }
 
-type Review = { author: string; text: string; url: string; rating: number };
 export function StudioReviews() {
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    fetch("/reviews.json")
-      .then((r) => r.json())
-      .then((rows) => setReviews(rows))
-      .catch(() => {});
-  }, []);
-  return reviews.length ? (
-    <div
-      className="review-window"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onPointerDown={() => setPaused(true)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div
-        className="review-track"
-        style={{ animationPlayState: paused ? "paused" : "running" }}
-      >
-        {[...reviews, ...reviews].map((r, i) => (
-          <blockquote key={i}>
-            <strong>{r.rating} / 5</strong>
-            <p>{r.text}</p>
-            <a href={r.url}>{r.author} · Google</a>
-          </blockquote>
+  return (
+    <div className="review-list">
+      <div className="review-cards">
+        {reviews.map((review) => (
+          <figure key={review.source}>
+            {review.rating && <span className="review-rating" aria-label={`${review.rating} out of 5 stars`}>★★★★★</span>}
+            <blockquote><p>“{review.text}”</p></blockquote>
+            <figcaption><a href={review.url}>{review.author} · {review.source} ↗</a></figcaption>
+          </figure>
         ))}
       </div>
-      <button onClick={() => setPaused(!paused)}>
-        {paused ? "Play" : "Pause"} reviews
-      </button>
+      <a className="text-link" href={studioMaps}>Read more reviews on Google Maps ↗</a>
     </div>
-  ) : (
-    <p className="reviews-link">
-      <a href="#">
-        Read customer reviews on Google Maps ↗
-      </a>
-    </p>
   );
 }
