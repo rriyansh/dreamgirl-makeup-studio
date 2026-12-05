@@ -13,7 +13,7 @@ function hasMedia(name: string) {
 export default function HomePage() {
   return (
     <StudioHome
-      hasLogo={hasMedia("studio-logo.svg")}
+      hasLogo={hasMedia("dream-girl-logo.png")}
       hasVideo={hasMedia("real-video.mp4")}
       hasImage={hasMedia("real-image.jpg")}
     />

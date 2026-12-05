@@ -137,7 +137,9 @@ export default function StudioHome({
           <div className="logo-mark" aria-label="Dream Girl Studio logo">
             {logo ? (
               <img
-                src="/media/studio-logo.svg"
+                src="/media/dream-girl-logo.png"
+                width={1319}
+                height={1191}
                 alt="Dream Girl Studio"
                 onError={() => setLogo(false)}
               />
