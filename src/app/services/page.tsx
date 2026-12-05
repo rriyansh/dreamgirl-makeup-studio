@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import ServicesBackLink from './back-link';
-import '../studio.css';
 
 export const metadata: Metadata = {
   title: 'Our Services',

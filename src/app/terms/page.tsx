@@ -6,28 +6,21 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <main
-      style={{
-        maxWidth: 720,
-        margin: "auto",
-        padding: "clamp(24px,6vw,72px) 20px",
-        fontFamily: "var(--font-dm-sans)",
-      }}
-    >
+    <main className="studio-legal">
       <Link href="/">← Dream Girl Studio</Link>
-      <h1 style={{ fontSize: "2rem", margin: "2rem 0", fontWeight: 700 }}>
+      <h1>
         Terms & Conditions
       </h1>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>Appointments</h2>
+      <section>
+        <h2>Appointments</h2>
         <p>
           The form opens a WhatsApp enquiry. An appointment is confirmed when
           the studio agrees to the date, time, service and price with you. Times
           shown for booking are Indian Standard Time.
         </p>
       </section>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>
+      <section>
+        <h2>
           Offers and changes
         </h2>
         <p>
@@ -36,8 +29,8 @@ export default function Page() {
           Contact the studio directly to change or cancel an appointment.
         </p>
       </section>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>
+      <section>
+        <h2>
           Website content
         </h2>
         <p>

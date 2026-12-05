@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import "./studio.css";
 import { StudioGallery, StudioReviews } from "./studio-motion";
 import Link from "next/link";
 import { rememberServiceOrigin } from "./services/back-link";
 import { studioInstagram, studioLinkedIn, studioMaps, studioPortfolio } from "./studio-links";
-import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, Star, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, Phone, Search, Star, X } from "lucide-react";
 
 const gallery = Array.from({ length: 12 }, (_, i) => ({
   src: `/images/gallery/image${i + 1}.jpg`,
@@ -48,22 +47,25 @@ export default function StudioHome({
   );
   const todayHours = [day, hours[0][1]];
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [panel, setPanel] = useState<"menu" | "search" | null>(null);
   const menu = useRef<HTMLDivElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
+  const searchToggle = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const navItems = [
     ["Home", "#home"], ["About Us", "#about"], ["Our Services", "#services"],
     ["Gallery", "#gallery"], ["Offers", "#offers"], ["Booking", "#booking"],
   ];
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!panel) return;
+    if (panel === "search") searchInput.current?.focus();
     const closeOutside = (event: PointerEvent) => {
-      if (!menu.current?.contains(event.target as Node)) setMenuOpen(false);
+      if (!menu.current?.contains(event.target as Node)) setPanel(null);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuToggle.current?.focus();
+        setPanel(null);
+        (panel === "search" ? searchToggle : menuToggle).current?.focus();
       }
     };
     window.addEventListener("pointerdown", closeOutside);
@@ -72,7 +74,7 @@ export default function StudioHome({
       window.removeEventListener("pointerdown", closeOutside);
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [menuOpen]);
+  }, [panel]);
   const [video, setVideo] = useState(hasVideo);
   const [logo, setLogo] = useState(hasLogo);
   useEffect(() => {
@@ -101,85 +103,109 @@ export default function StudioHome({
   };
   return (
     <>
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
-          <strong>Dream Girl</strong>
-          <span>Makeup &amp; Studio</span>
-        </a>
-        <div className="dock-menu" ref={menu}>
-          <button
-            ref={menuToggle}
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="studio-navigation"
-            onClick={() => { setMenuOpen(!menuOpen); setQuery(""); }}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={23} />}
-          </button>
-          <nav id="studio-navigation" className="dock-panel" aria-label="Main navigation" hidden={!menuOpen}>
-            <input
-              type="search"
+      <header className="site-header studio-dock">
+        <div className="dock-inner">
+          <a className="brand" href="#home" onClick={() => setPanel(null)}>
+            <strong>Dream Girl</strong>
+            <span>Makeup &amp; Studio</span>
+          </a>
+          <div className="dock-menu" ref={menu}>
+            <button
+              ref={searchToggle}
+              className="dock-icon"
+              type="button"
               aria-label="Search sections"
-              placeholder="Find a section"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {navItems.filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())).map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-            ))}
-            {!navItems.some(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())) && <span>No sections found</span>}
-          </nav>
+              aria-expanded={panel === "search"}
+              aria-controls="studio-navigation"
+              onClick={() => { setPanel(panel === "search" ? null : "search"); setQuery(""); }}
+            >
+              <Search size={20} aria-hidden="true" />
+            </button>
+            <button
+              ref={menuToggle}
+              className="dock-icon"
+              type="button"
+              aria-label={panel === "menu" ? "Close navigation" : "Open navigation"}
+              aria-expanded={panel === "menu"}
+              aria-controls="studio-navigation"
+              onClick={() => { setPanel(panel === "menu" ? null : "menu"); setQuery(""); }}
+            >
+              {panel === "menu" ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+            <nav id="studio-navigation" className="dock-panel" aria-label="Main navigation" hidden={!panel}>
+              {panel === "search" && (
+                <input
+                  ref={searchInput}
+                  type="search"
+                  aria-label="Find a section"
+                  placeholder="Find a section"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              )}
+              {navItems.filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())).map(([label, href]) => (
+                <a key={href} href={href} onClick={() => setPanel(null)}>{label}</a>
+              ))}
+              {!navItems.some(([label]) => label.toLowerCase().includes(query.trim().toLowerCase())) && <span role="status">No sections found</span>}
+            </nav>
+          </div>
         </div>
       </header>
-      <main>
-        <section id="home" className="hero section-wrap">
-          <div className="hero-copy">
-            <h1>Dream Girl Studio and Luxury Salon</h1>
-            <h2>Best Celebrity Signature Makeup</h2>
-            <p>
-              Bridal and occasion makeup, hair styling, nails and skincare near
-              Mathura’s New Bus Stand.
-            </p>
+      <main className="studio-main">
+        <section id="home" className="section-wrap storefront-hero" aria-labelledby="studio-hero-title">
+          <div className="storefront-banner">
+            <div className="storefront-intro">
+              <span className="studio-kicker">Mathura · Luxury Salon</span>
+              <h1 id="studio-hero-title">Dream Girl Studio <span>&amp; Luxury Salon</span></h1>
+              <p>Celebrity signature makeup, bridal looks, hair styling, skincare and nails.</p>
+            </div>
+            <div className="storefront-mark">
+              {logo ? (
+                <img
+                  src="/media/dream-girl-logo.png"
+                  width={1319}
+                  height={1191}
+                  alt="Dream Girl Studio emblem"
+                  fetchPriority="high"
+                  onError={() => setLogo(false)}
+                />
+              ) : <span aria-hidden="true">DG</span>}
+            </div>
           </div>
-          <div className="rating">
-            <a href={studioMaps} className="rating-maps"><Star size={15} aria-hidden="true" /> Customer reviews on Google</a>
-            <a href="tel:+918273503801">Call Inquiries · +91 82735 03801</a>
-          </div>
-          <div className="logo-mark" aria-label="Dream Girl Studio logo">
-            {logo ? (
-              <img
-                src="/media/dream-girl-logo.png"
-                width={1319}
-                height={1191}
-                alt="Dream Girl Studio"
-                onError={() => setLogo(false)}
-              />
-            ) : (
-              <>
-                <span>DG</span>
-                <small>
-                  DREAM GIRL
-                  <br />
-                  STUDIO
-                </small>
-              </>
-            )}
+          <div className="studio-actions">
+            <a href={studioMaps} className="studio-score" aria-label="4.4 out of 5, see the studio listing">
+              4.4 <Star size={13} fill="currentColor" aria-hidden="true" />
+            </a>
+            <a className="studio-phone" href="tel:+918273503801">
+              <Phone size={13} aria-hidden="true" /> <span>+91 82735 03801</span>
+            </a>
+            <a className="studio-cta" href="#booking">Book now</a>
           </div>
         </section>
-        <section id="about" className="story section-wrap">
-          <h2>Our Story</h2>
-          <div className="story-grid">
+        <section id="about" className="story section-wrap studio-showcase">
+          <div className="studio-listings">
+            <h2>Find us on</h2>
+            <div>
+              <a href="https://hair-salon-en.lorealprofessionnel.com/157404-dream-girl-makeup-studio">L’Oréal Professionnel</a>
+              <a href={studioPortfolio}>WedMeGood</a>
+              <a href={studioMaps}>Google Maps</a>
+            </div>
+          </div>
+          <h2 className="showcase-title">Explore the Studio</h2>
+          <p className="showcase-subtitle">Bridal beauty and salon care near Mathura’s New Bus Stand.</p>
+          <div className="story-grid showcase-grid">
             {[
-              { src: gallery[2].src, alt: "Makeup brushes on a vanity" },
-              { src: gallery[3].src, alt: "An assortment of makeup brushes" },
-              { src: gallery[7].src, alt: "Makeup tools and beauty products" },
-            ].map((item) => (
-              <img key={item.src} src={item.src} alt={item.alt} />
+              { src: gallery[2].src, label: "Bridal Makeup", slug: "makeup" },
+              { src: gallery[1].src, label: "Hair Care", slug: "hair" },
+              { src: gallery[7].src, label: "Skin & Face", slug: "skin" },
+            ].map(({ src, label, slug }) => (
+              <Link key={slug} href={`/services#${slug}`} onClick={rememberServiceOrigin}>
+                <img loading="lazy" src={src} alt="" />
+                <span>{label}</span>
+              </Link>
             ))}
           </div>
-          <a className="gold-button" href={studioMaps}>Visit the studio <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="text-link studio-visit" href={studioMaps}>Get directions <ArrowUpRight size={15} aria-hidden="true" /></a>
         </section>
         <section id="services" className="section-wrap services">
           <h2>Our Services</h2>

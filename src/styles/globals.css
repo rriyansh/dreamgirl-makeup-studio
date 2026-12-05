@@ -3,11 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-dm-sans: 'DM Sans', system-ui, sans-serif;
-    --font-plus-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
-  }
-
   * {
     @apply border-border-dark;
   }

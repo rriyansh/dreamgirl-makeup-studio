@@ -1,0 +1,291 @@
+:root {
+  --studio-green: #1b7a2b;
+  --studio-mint: #ebf5ee;
+  --studio-ink: #0f172a;
+  --studio-slate: #334155;
+  --studio-muted: #64748b;
+  --studio-purple: #6d17ce;
+  --studio-line: #e5e7eb;
+  --studio-title-size: clamp(1.375rem, 1rem + 1.5vw, 2rem);
+}
+
+html { background: var(--studio-green); }
+body.font-sans {
+  min-height: 100vh;
+  isolation: isolate;
+  background: #d6e2ef;
+  color: var(--studio-slate);
+  font: 400 14px/1.55 var(--font-dm-sans), sans-serif;
+}
+body.font-sans::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: #d6e2ef url("/media/studio-texture.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+body.font-sans :is(h1, h2, h3, button, nav, label) {
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+body.font-sans :is(h1, h2, h3) { color: var(--studio-ink); }
+body.font-sans :is(p, address, blockquote, input, select, textarea) {
+  font-family: var(--font-dm-sans), sans-serif;
+}
+body.font-sans :is(input, select, textarea) { font-size: 1rem; }
+body.font-sans :is(input, textarea)::placeholder { color: var(--studio-muted); }
+body.font-sans :focus-visible { outline: 2px solid var(--studio-purple); outline-offset: 3px; }
+body.font-sans :is(.studio-main, .services-page, .studio-legal) h1,
+.studio-main .section-wrap > h2:not(.showcase-title) {
+  font-size: var(--studio-title-size);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.site-header.studio-dock {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: env(safe-area-inset-top) 0 0;
+  border: 0;
+  background: var(--studio-green);
+  color: #fff;
+}
+.studio-dock .dock-inner {
+  position: relative;
+  width: min(100%, 1200px);
+  min-height: 60px;
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.studio-dock .brand { color: #fff; text-decoration: none; }
+.studio-dock .brand strong {
+  font: 400 1.48rem/1.05 var(--font-sofia), cursive;
+  letter-spacing: -.02em;
+}
+.studio-dock .brand span {
+  margin-top: 2px;
+  color: inherit;
+  font: 600 .64rem/1.2 var(--font-plus-jakarta), sans-serif;
+  letter-spacing: .02em;
+}
+.studio-dock .dock-menu { display: flex; gap: 2px; }
+.studio-dock .dock-icon {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.studio-dock :is(.dock-icon, .brand):focus-visible { outline-color: white; }
+.studio-dock .dock-icon:is(:hover, [aria-expanded="true"]) { background: #ffffff26; }
+.studio-dock .dock-panel {
+  right: max(12px, env(safe-area-inset-right));
+  color: var(--studio-ink);
+  background: #fff;
+  border-color: var(--studio-line);
+  font-weight: 600;
+  font-size: .8125rem;
+}
+.studio-dock .dock-panel a:is(:hover, :focus-visible) { background: var(--studio-mint); color: var(--studio-green); }
+.studio-dock .dock-panel input { border-color: var(--studio-line); }
+
+.studio-main {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  display: grid;
+  min-width: 0;
+}
+.studio-main > .section-wrap {
+  width: 100%;
+  min-width: 0;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+}
+.studio-main .storefront-hero { padding-top: 12px; padding-bottom: 0; }
+.storefront-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 8px;
+  background: var(--studio-mint);
+  padding: 20px;
+  border-radius: 12px 12px 0 0;
+}
+.storefront-intro .studio-kicker {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: var(--studio-purple);
+  font: 700 .6875rem/1.25 var(--font-plus-jakarta), sans-serif;
+}
+.storefront-intro h1 { margin: .55rem 0 .4rem; }
+.storefront-intro h1 span { color: var(--studio-green); }
+.storefront-intro p { font-size: .8125rem; line-height: 1.5; color: #526071; max-width: 34ch; }
+.storefront-mark { display: grid; place-items: center; justify-self: center; width: min(100%, 270px); }
+.storefront-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 7px 8px #13351c26);
+}
+.storefront-mark span { color: var(--studio-green); font: 400 3rem/1 var(--font-sofia), cursive; }
+.studio-actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 56px;
+  gap: .55rem;
+  padding: 4px 10px;
+  background: #fff;
+  border: 1px solid var(--studio-line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+.studio-score, .studio-phone, .studio-cta, .studio-visit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+}
+.studio-score {
+  min-height: 34px;
+  padding: 0 .45rem;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: var(--studio-purple);
+  font: 700 .875rem/1 var(--font-plus-jakarta), sans-serif;
+}
+.studio-phone { min-height: 44px; white-space: nowrap; font-size: clamp(.69rem, 3.2vw, .875rem); font-weight: 500; }
+.studio-phone svg { flex: none; color: var(--studio-green); }
+.studio-cta, .studio-main .booking .gold-button {
+  min-height: 44px;
+  padding: 0 .7rem;
+  border-radius: 6px;
+  background: var(--studio-green);
+  color: white;
+  font: 800 .75rem/1 var(--font-plus-jakarta), sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.studio-cta:hover, .studio-main .booking .gold-button:hover { background: #155d23; }
+
+.studio-main .studio-showcase { gap: 0; padding-block: 14px 20px; }
+.studio-listings {
+  display: grid;
+  gap: .5rem;
+  margin-bottom: 1.2rem;
+  padding: 10px 8px;
+  background: #fff;
+  border: 1px solid var(--studio-line);
+  border-radius: 8px;
+}
+.studio-listings h2 { margin: 0; font-size: .8125rem; font-weight: 700; letter-spacing: 0; }
+.studio-listings > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px .75rem; }
+.studio-listings a {
+  color: #475569;
+  font: 700 .6875rem/1.5 var(--font-plus-jakarta), sans-serif;
+}
+.studio-listings a:hover { color: var(--studio-purple); text-decoration: underline; }
+.studio-showcase .showcase-title {
+  margin: 0 0 .3rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.showcase-subtitle { margin: 0 auto .85rem; color: #425167; font-size: .8125rem; }
+.studio-showcase .showcase-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto .75rem;
+  max-width: 850px;
+}
+.showcase-grid a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #334155;
+  text-decoration: none;
+  text-align: left;
+}
+.studio-showcase .showcase-grid img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.showcase-grid a::after { content: ""; position: absolute; inset: 20% 0 0; background: linear-gradient(transparent, #0f172aee); }
+.showcase-grid a span {
+  position: relative;
+  z-index: 1;
+  padding: .55rem;
+  color: #fff;
+  font: 700 clamp(.72rem, 2.85vw, .9375rem)/1.2 var(--font-plus-jakarta), sans-serif;
+}
+.studio-visit { min-height: 32px; justify-self: center; }
+
+.studio-main :is(.services, .offers, .booking) { background: transparent; }
+.studio-main .service-card, .services-page h2, .studio-main .offer-grid h3 {
+  color: var(--studio-ink);
+  font: 700 .9375rem/1.2 var(--font-plus-jakarta), sans-serif;
+  letter-spacing: 0;
+}
+.studio-main .timing { padding-inline: .85rem; background: #fffffff0; border-radius: 8px; border-color: var(--studio-line); }
+.studio-main .timing b { color: var(--studio-ink); font-size: var(--studio-title-size); font-weight: 800; letter-spacing: -.02em; }
+.studio-main :is(.timing small, .booking label) { color: #1e293b; font-size: .8125rem; font-weight: 600; }
+.studio-main .offer-grid article,
+.studio-main .review-cards figure { background: #fff; border-color: var(--studio-line); }
+.studio-main :is(.offer-label, .review-rating) { color: var(--studio-purple); }
+.studio-main .offer-label { display: inline-block; padding: 3px 6px; background: #f3e8ff; border-radius: 5px; }
+.studio-main :is(.offer-copy p, .offer-intro, .review-cards p, .booking p, .gallery-caption),
+.services-page :is(p, li), .studio-legal p { color: var(--studio-slate); font-size: .875rem; }
+.studio-main .booking > p { margin-top: 0; }
+.studio-main .booking form { padding: clamp(.85rem, 2.5vw, 1.5rem); background: #fffffff0; border: 1px solid var(--studio-line); border-radius: 12px; }
+.studio-footer { background: #f8fafcf5; }
+.studio-footer :is(nav, .contact-row) {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+}
+
+.services-page, .studio-legal {
+  width: min(calc(100% - 32px), 1000px);
+  min-height: auto;
+  margin: clamp(16px, 4vw, 48px) auto;
+  padding: clamp(18px, 4vw, 54px);
+  color: var(--studio-slate);
+  background: #fffffff2;
+  border: 1px solid var(--studio-line);
+  border-radius: 12px;
+}
+.services-page > a, .studio-legal > a { color: var(--studio-purple); }
+.services-page h1, .studio-legal h1 { margin: 1.5rem 0 1rem; }
+.studio-legal { max-width: 720px; }
+.studio-legal section { margin-bottom: 1.25rem; }
+.studio-legal h2 { margin-bottom: .4rem; font-size: .9375rem; font-weight: 700; }
+
+@media (min-width: 720px) {
+  .studio-main .storefront-hero { padding-top: 22px; }
+  .storefront-banner { min-height: 236px; padding: clamp(25px, 4vw, 52px); }
+  .storefront-intro p { font-size: .875rem; }
+  .studio-actions { grid-template-columns: auto auto 1fr; gap: 1.2rem; padding-inline: 18px; }
+  .studio-cta { justify-self: end; min-width: 106px; }
+  .studio-showcase .showcase-grid { width: min(100%, 850px); gap: 16px; }
+  .studio-listings { max-width: 850px; width: 100%; justify-self: center; }
+}
+
+@media (max-width: 359px) {
+  .studio-phone svg { display: none; }
+}

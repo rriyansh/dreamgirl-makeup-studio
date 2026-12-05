@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import '../styles/globals.css';
+import './studio.css';
+import './storefront.css';
 
 const inter = localFont({ src: './fonts/inter.woff2', variable: '--font-inter', display: 'swap', weight: '300 700', preload: false });
 const dmSans = localFont({ src: './fonts/dm-sans.woff2', variable: '--font-dm-sans', display: 'swap', weight: '300 700' });
-const plusJakarta = localFont({ src: './fonts/plus-jakarta-sans.woff2', variable: '--font-plus-jakarta', display: 'swap', weight: '400 700', preload: false });
+const plusJakarta = localFont({ src: './fonts/plus-jakarta-sans.woff2', variable: '--font-plus-jakarta', display: 'swap', weight: '400 800' });
 const ebGaramond = localFont({ src: './fonts/eb-garamond.woff2', variable: '--font-eb-garamond', display: 'swap', weight: '400 700' });
 const sofia = localFont({ src: './fonts/sofia.woff2', variable: '--font-sofia', display: 'swap', weight: '400' });
 
@@ -68,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f6dfe8',
+  themeColor: '#1B7A2B',
   viewportFit: 'cover',
   width: 'device-width',
   initialScale: 1,

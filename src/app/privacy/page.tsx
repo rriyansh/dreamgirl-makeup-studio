@@ -5,20 +5,13 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <main
-      style={{
-        maxWidth: 720,
-        margin: "auto",
-        padding: "clamp(24px,6vw,72px) 20px",
-        fontFamily: "var(--font-dm-sans)",
-      }}
-    >
+    <main className="studio-legal">
       <Link href="/">← Dream Girl Studio</Link>
-      <h1 style={{ fontSize: "2rem", margin: "2rem 0", fontWeight: 700 }}>
+      <h1>
         Privacy Policy
       </h1>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>
+      <section>
+        <h2>
           Your booking enquiry
         </h2>
         <p>
@@ -28,8 +21,8 @@ export default function Page() {
           and uses it to discuss availability and arrange your appointment.
         </p>
       </section>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>
+      <section>
+        <h2>
           What the website stores
         </h2>
         <p>
@@ -41,8 +34,8 @@ export default function Page() {
           policy.
         </p>
       </section>
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.125rem", marginBottom: 6 }}>
+      <section>
+        <h2>
           Your choices and rights
         </h2>
         <p>
