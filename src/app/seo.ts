@@ -28,8 +28,8 @@ export const studioRoutes = ["/", "/services", "/gallery", "/about", "/booking",
 // Shared links use the studio’s confirmed public host, even if a deployment
 // supplies an old production origin or runs on a protected preview hostname.
 const shareOrigin = "https://dreamgirlmakeup.vercel.app";
-const socialImage = new URL("/og-preview.png?v=blush", shareOrigin).toString();
-const socialImageAlt = "Dream Girl Makeup and Studio";
+const socialImage = new URL("/og-preview.png?v=blush-signature", shareOrigin).toString();
+const socialImageAlt = "Dream Girl Makeup and Studio. Luxury Salon | Best Celebrity Signature";
 
 export function pageMetadata(title: string, description: string, path: `/${string}`): Metadata {
   const url = absoluteUrl(path);
